@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>대한약전 · 약제학 · 생물약제학 비주얼 총괄 개념서 (국시 마스터 노트)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & Navigation -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">🧪</div>
+        <div class="brand-text">
+          <h1>대한약전 · 약제학 비주얼 총괄 개념서</h1>
+          <span class="brand-sub">장치·도해·그래프 원큐 마스터 · 약제학 · 생물약제학 · KP 12 기출 통합</span>
+        </div>
+      </div>
+
+      <nav class="main-tabs" id="mainTabs" role="tablist">
+        <button class="tab-btn active" data-section="visual_atlas" role="tab">
+          <span class="tab-icon">🖼️</span>
+          <span>그림·장치 도감</span>
+          <span class="tab-count" id="count-visual_atlas">0</span>
+        </button>
+        <button class="tab-btn" data-section="integrated" role="tab">
+          <span class="tab-icon">🔗</span>
+          <span>약전·약제 통합관</span>
+          <span class="tab-count" id="count-integrated">0</span>
+        </button>
+        <button class="tab-btn" data-section="pharmaceutics" role="tab">
+          <span class="tab-icon">💊</span>
+          <span>약제학 개념관</span>
+          <span class="tab-count" id="count-pharmaceutics">0</span>
+        </button>
+        <button class="tab-btn" data-section="biopharm" role="tab">
+          <span class="tab-icon">🧬</span>
+          <span>생물약제학·약동학</span>
+          <span class="tab-count" id="count-biopharm">0</span>
+        </button>
+        <button class="tab-btn" data-section="kp" role="tab">
+          <span class="tab-icon">📘</span>
+          <span>대한약전(KP 12)</span>
+          <span class="tab-count" id="count-kp">0</span>
+        </button>
+        <button class="tab-btn" data-section="checked" role="tab">
+          <span class="tab-icon">🔖</span>
+          <span>체크 1·2·3</span>
+          <span class="tab-count" id="count-checked">0</span>
+        </button>
+        <button class="tab-btn" data-section="highlighted" role="tab">
+          <span class="tab-icon">🖍️</span>
+          <span>형광펜 모아보기</span>
+          <span class="tab-count" id="count-highlighted">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="globalSearch" placeholder="장치·시험법·기제·기출 검색 (⌘K)" autocomplete="off" />
+          <button id="clearSearchBtn" class="search-clear" title="검색어 지우기" hidden>✕</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sub-toolbar: Check 1·2·3 Filter + Study Modes + Highlighter + Backup -->
+    <div class="subtoolbar">
+      <div class="check-filter-group">
+        <span class="filter-label">체크 필터:</span>
+        <button class="chk-filter-btn active" data-chk="all">전체</button>
+        <button class="chk-filter-btn chk-1" data-chk="1" id="filterChk1">
+          <span class="dot dot-1">1</span>
+          <span class="chk-label-text" data-slot="1">중요</span>
+          <span class="chk-cnt" id="cntChk1">0</span>
+        </button>
+        <button class="chk-filter-btn chk-2" data-chk="2" id="filterChk2">
+          <span class="dot dot-2">2</span>
+          <span class="chk-label-text" data-slot="2">헷갈림</span>
+          <span class="chk-cnt" id="cntChk2">0</span>
+        </button>
+        <button class="chk-filter-btn chk-3" data-chk="3" id="filterChk3">
+          <span class="dot dot-3">3</span>
+          <span class="chk-label-text" data-slot="3">직전암기</span>
+          <span class="chk-cnt" id="cntChk3">0</span>
+        </button>
+        <button class="chk-filter-btn" data-chk="any">체크됨 전체</button>
+        <button class="icon-action-btn" id="editLabelsBtn" title="체크 1·2·3 이름 커스텀">🏷️ 라벨 설정</button>
+      </div>
+
+      <div class="study-toggles">
+        <span class="filter-label">암기 가리기:</span>
+        <button class="toggle-pill" id="toggleHideSummary" title="핵심 요약·기전 블라인드">🙈 핵심요약</button>
+        <button class="toggle-pill" id="toggleHideAnswers" title="기출 정답·암기팁 블라인드">🙈 정답·암기팁</button>
+        <button class="toggle-pill" id="toggleHideNames" title="항목 제목·장치명 블라인드">🙈 제목명</button>
+        <div class="divider-v"></div>
+        <button class="toggle-pill" id="toggleHlFilter" title="형광펜 친 카드만 모아보기">🖍️ 형광펜만</button>
+        <button class="icon-action-btn" id="toggleLayoutBtn" title="그림·장치 도감 2열 보기 전환">▦ 2열 보기</button>
+        <div class="divider-v"></div>
+        <button class="icon-action-btn" id="exportDataBtn" title="체크·메모·형광펜 JSON 백업">💾 백업</button>
+        <button class="icon-action-btn" id="importDataBtn" title="JSON 백업 불러오기">📂 복원</button>
+        <input type="file" id="importFileInput" accept=".json" hidden />
+      </div>
+    </div>
+
+    <!-- Main 3-Pane Workspace -->
+    <div class="workspace">
+      <!-- Left Sidebar: Categories -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <span id="sidebarTitle">카테고리 분류</span>
+          <button id="collapseSidebarBtn" class="sidebar-collapse-btn" title="사이드바 접기/펴기">◀</button>
+        </div>
+        <div class="category-list" id="categoryList"></div>
+      </aside>
+
+      <!-- Center Content Area -->
+      <main class="content-area" id="contentArea">
+        <div class="content-toolbar">
+          <div class="breadcrumb" id="breadcrumb">🖼️ 그림·장치 도감 · 전체 보기</div>
+          <div class="view-controls">
+            <select id="sortSelect" class="sort-select">
+              <option value="default">기본 정렬 (단원순)</option>
+              <option value="name">가나다순</option>
+              <option value="checked">체크 많은순</option>
+              <option value="questions">기출문제 많은순</option>
+            </select>
+            <button class="icon-action-btn" id="expandAllBtn">기출 모두 펼치기</button>
+          </div>
+        </div>
+
+        <div class="cards-container" id="cardsContainer"></div>
+      </main>
+
+      <!-- Right Quick-Peek Cross-Link Drawer -->
+      <aside class="quick-peek" id="quickPeek" hidden>
+        <div class="quick-peek-header">
+          <div>
+            <span class="qp-badge" id="qpBadge">연결 개념</span>
+            <h3 id="qpTitle">항목 제목</h3>
+          </div>
+          <div class="qp-header-actions">
+            <button class="qp-jump-btn" id="qpJumpBtn" title="해당 섹션에서 바로 열기">전체 보기 ↗</button>
+            <button class="qp-close-btn" id="qpCloseBtn" title="닫기">✕</button>
+          </div>
+        </div>
+        <div class="quick-peek-body" id="qpBody"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Full-Screen Visual Plates & SVGs -->
+  <div class="lightbox-backdrop" id="lightboxModal" hidden>
+    <div class="lightbox-card" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+      <div class="lightbox-header">
+        <div>
+          <span class="lightbox-tag" id="lightboxTag">비주얼 도감</span>
+          <h3 id="lightboxTitle">도해 확대 보기</h3>
+        </div>
+        <button class="lightbox-close-btn" id="lightboxCloseBtn" title="닫기 (ESC)">✕ 닫기</button>
+      </div>
+      <div class="lightbox-stage" id="lightboxStage"></div>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <!-- Custom Check Label Modal -->
+  <div class="modal-backdrop" id="labelModal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🏷️ 체크 1·2·3 라벨 커스텀</h3>
+        <button class="modal-close" id="closeLabelModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">나만의 복습 회독 기준에 맞게 체크 버튼 1·2·3의 이름을 바꿀 수 있습니다.</p>
+        <div class="label-input-row">
+          <span class="dot dot-1">1</span>
+          <input type="text" id="inputLabel1" maxlength="12" placeholder="예: 중요 / 1회독" />
+        </div>
+        <div class="label-input-row">
+          <span class="dot dot-2">2</span>
+          <input type="text" id="inputLabel2" maxlength="12" placeholder="예: 헷갈림 / 오답" />
+        </div>
+        <div class="label-input-row">
+          <span class="dot dot-3">3</span>
+          <input type="text" id="inputLabel3" maxlength="12" placeholder="예: 직전암기 / 숫자" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="resetLabelsBtn">기본값 복원</button>
+        <button class="btn-primary" id="saveLabelsBtn">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Text Highlighter Toolbar (appears on text selection) -->
+  <div class="hl-toolbar" id="hlToolbar" hidden>
+    <button class="hl-swatch hl-yellow" data-color="yellow" title="노란 형광펜 (단축키 1)">노랑</button>
+    <button class="hl-swatch hl-green" data-color="green" title="초록 형광펜 (단축키 2)">초록</button>
+    <button class="hl-swatch hl-pink" data-color="pink" title="분홍 형광펜 (단축키 3)">분홍</button>
+    <span class="hl-sep"></span>
+    <button class="hl-erase-btn" id="hlEraseSelectionBtn" title="선택 영역 형광펜 지우기">지우기</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" hidden></div>
+
+  <!-- Data & App Scripts -->
+  <script src="data/diagrams.js"></script>
+  <script src="data/data_visual_integrated.js"></script>
+  <script src="data/data_pharm_bio.js"></script>
+  <script src="data/data_kp.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
