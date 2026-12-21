@@ -595,3 +595,760 @@ window.SVG_DIAGRAMS = {
   }
 };
 
+
+
+// === 12 Additional Visual-First Textbook Diagrams (v2 Upgrade) ===
+
+window.SVG_DIAGRAMS.ointment_cream_bases = {
+  title: "연고 기제 4대 분류 & 크림제 (O/W 바니싱 vs W/O 콜드) 미세구조",
+  caption: "친유성(소수성→흡수→W/O)일수록 밀폐·보습↑, 수세성↓ / 친수성(O/W→수용성 PEG)일수록 수세성↑, 도포감 산뜻!",
+  svg: `<svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg" class="edu-svg">
+    <rect width="780" height="300" rx="12" fill="#fafbfc" stroke="#e2e8f0"/>
+    <text x="390" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">연고 기제 친유성→친수성 스펙트럼 &amp; O/W vs W/O 크림 구조</text>
+
+    <!-- Top Spectrum Bar -->
+    <defs>
+      <linearGradient id="lipGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#f59e0b"/>
+        <stop offset="50%" stop-color="#10b981"/>
+        <stop offset="100%" stop-color="#0284c7"/>
+      </linearGradient>
+    </defs>
+    <rect x="30" y="38" width="720" height="10" rx="5" fill="url(#lipGrad)"/>
+    <text x="30" y="61" font-size="10.5" font-weight="700" fill="#b45309">◀ 소수성·밀폐력↑·물 안씻김</text>
+    <text x="750" y="61" text-anchor="end" font-size="10.5" font-weight="700" fill="#0369a1">친수성·수세성↑·산뜻함 ▶</text>
+
+    <!-- 4 Boxes -->
+    <rect x="24" y="72" width="174" height="108" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6"/>
+    <text x="111" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">① 탄화수소(소수성)</text>
+    <text x="34" y="108" font-size="10.2" fill="#334155">• 백색바셀린·황색바셀린</text>
+    <text x="34" y="123" font-size="10.2" fill="#334155">• 유동파라핀·플라스티베이스</text>
+    <text x="34" y="138" font-size="10.2" fill="#334155">• 단미연고 (물 불혼화)</text>
+    <text x="34" y="156" font-size="10" font-weight="700" fill="#b45309">★ 안연고=건열멸균!</text>
+    <text x="34" y="170" font-size="9.8" fill="#64748b">밀폐 보습 최고 / 세척 불가</text>
+
+    <rect x="208" y="72" width="174" height="108" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+    <text x="295" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">② 흡수기제 (무수/W/O)</text>
+    <text x="218" y="108" font-size="10.2" fill="#334155">• 친수바셀린(콜레스테롤)</text>
+    <text x="218" y="123" font-size="10.2" fill="#334155">• 정제라놀린(양모지)</text>
+    <text x="218" y="138" font-size="10.2" fill="#334155">• 함수라놀린(물 25%)</text>
+    <text x="218" y="156" font-size="10" font-weight="700" fill="#b45309">★ 다량의 물 흡수→W/O!</text>
+    <text x="218" y="170" font-size="9.8" fill="#64748b">수세성 X (기름기 있음)</text>
+
+    <rect x="392" y="72" width="174" height="108" rx="8" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
+    <text x="479" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">③ 유제성 (W/O &amp; O/W)</text>
+    <text x="402" y="108" font-size="10.2" fill="#334155">• W/O: 콜드크림·흡수연고</text>
+    <text x="402" y="123" font-size="10.2" fill="#334155">• O/W: 친수연고·바니싱크림</text>
+    <text x="402" y="138" font-size="10.2" fill="#334155">• 유화제: SLS(O/W), Span</text>
+    <text x="402" y="156" font-size="10" font-weight="700" fill="#047857">★ O/W=수세성·방부제필수</text>
+    <text x="402" y="170" font-size="9.8" fill="#64748b">피부 도포감 우수</text>
+
+    <rect x="576" y="72" width="180" height="108" rx="8" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.6"/>
+    <text x="666" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">④ 수용성기제 (PEG)</text>
+    <text x="586" y="108" font-size="10.2" fill="#334155">• 마크로골(PEG 400+4000)</text>
+    <text x="586" y="123" font-size="10.2" fill="#334155">• 유분 0%, 완전 수세성</text>
+    <text x="586" y="138" font-size="10.2" fill="#dc2626" font-weight="700">★ 배합금기: 탄닌·페놀·</text>
+    <text x="596" y="152" font-size="10.2" fill="#dc2626" font-weight="700">살리실산·설폰아미드·요오드</text>
+    <text x="586" y="170" font-size="9.8" fill="#64748b">흡습성 커서 피부 건조 주의</text>
+
+    <!-- Bottom Comparison: O/W vs W/O -->
+    <rect x="24" y="192" width="358" height="94" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+    <circle cx="72" cy="239" r="32" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+    <circle cx="62" cy="230" r="8" fill="#fbbf24" stroke="#b45309"/>
+    <circle cx="83" cy="233" r="7" fill="#fbbf24" stroke="#b45309"/>
+    <circle cx="71" cy="252" r="9" fill="#fbbf24" stroke="#b45309"/>
+    <text x="72" y="280" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">외상=물(W) / 내상=기름(O)</text>
+    <text x="120" y="212" font-size="12" font-weight="800" fill="#1d4ed8">O/W 크림 (친수연고 · 바니싱크림)</text>
+    <text x="120" y="230" font-size="10.5" fill="#1e293b">• HLB 8~16 (Tween, SLS) / 물로 잘 씻김</text>
+    <text x="120" y="246" font-size="10.5" fill="#1e293b">• 전기전도성 O · 수용성 색소(메틸렌블루) 확산 O</text>
+    <text x="120" y="262" font-size="10.5" fill="#1e293b">• 미생물 오염 쉬움 → 보존제·보습제(글리세린) 필수!</text>
+
+    <rect x="398" y="192" width="358" height="94" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+    <circle cx="446" cy="239" r="32" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+    <circle cx="436" cy="230" r="8" fill="#38bdf8" stroke="#0369a1"/>
+    <circle cx="457" cy="234" r="7" fill="#38bdf8" stroke="#0369a1"/>
+    <circle cx="445" cy="252" r="9" fill="#38bdf8" stroke="#0369a1"/>
+    <text x="446" y="280" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">외상=기름(O) / 내상=물(W)</text>
+    <text x="494" y="212" font-size="12" font-weight="800" fill="#b45309">W/O 크림 (콜드크림 · 흡수연고)</text>
+    <text x="494" y="230" font-size="10.5" fill="#1e293b">• HLB 3~6 (Span, 라놀린) / 물로 안 씻김</text>
+    <text x="494" y="246" font-size="10.5" fill="#1e293b">• 전기전도성 X · 지용성 색소(수단 III) 확산 O</text>
+    <text x="494" y="262" font-size="10.5" fill="#1e293b">• 수분 증발 억제·보습 우수 / 도포 시 청량감(콜드)</text>
+  </svg>`
+};
+
+window.SVG_DIAGRAMS.suspension_stokes_floc = {
+  title: "현탁제 Stokes 침강속도 식 & 응집체(Flocculated) vs 해교체(Deflocculated)",
+  caption: "이상적 현탁제 = 조절된 응집체(Flocculated)! 침강은 빨라도 바닥에 케이킹(Caking)이 생기지 않아 흔들면 즉시 재분산됨!",
+  svg: `<svg viewBox="0 0 780 285" xmlns="http://www.w3.org/2000/svg" class="edu-svg">
+    <rect width="780" height="285" rx="12" fill="#fafbfc" stroke="#e2e8f0"/>
+    <!-- Left: Stokes Equation -->
+    <rect x="18" y="16" width="278" height="252" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+    <text x="157" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">① Stokes 침강속도 식</text>
+    <rect x="34" y="50" width="246" height="54" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="157" y="73" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">v = d² (ρs - ρ0) g / 18 η</text>
+    <text x="157" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">침강속도(v)를 낮추는 3대 전략!</text>
+
+    <text x="34" y="128" font-size="11.5" font-weight="800" fill="#dc2626">1) 입자경(d) 감소 → d² 제곱 비례!</text>
+    <text x="44" y="144" font-size="10.5" fill="#334155">입자 크기를 1/2로 줄이면 침강속도 1/4!</text>
+    <text x="34" y="168" font-size="11.5" font-weight="800" fill="#0f766e">2) 점도(η) 증가 → 반비례!</text>
+    <text x="44" y="184" font-size="10.5" fill="#334155">현탁화제(CMC-Na·잔탄검·벤토나이트)</text>
+    <text x="44" y="198" font-size="10.5" fill="#334155">첨가 (단, 너무 높으면 따르기/주입 곤란)</text>
+    <text x="34" y="222" font-size="11.5" font-weight="800" fill="#7c3aed">3) 밀도차(ρs - ρ0) 최소화</text>
+    <text x="44" y="238" font-size="10.5" fill="#334155">분산매 밀도↑ (글리세린·소르비톨 첨가)</text>
+    <text x="44" y="256" font-size="10" font-weight="700" fill="#b45309">※ 전제: 구형·희석(≤2%)·층류·입자간섭 X</text>
+
+    <!-- Middle: Flocculated -->
+    <rect x="312" y="16" width="218" height="252" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+    <text x="421" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">② 응집체 (Flocculated) ★이상적</text>
+    <!-- Bottle -->
+    <rect x="381" y="50" width="80" height="106" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+    <rect x="383" y="52" width="76" height="44" rx="6" fill="#e0f2fe"/>
+    <text x="421" y="76" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">상등액 맑음</text>
+    <!-- Loose flocculated network -->
+    <rect x="383" y="96" width="76" height="58" rx="4" fill="#d1fae5"/>
+    <circle cx="398" cy="110" r="5" fill="#047857"/><circle cx="409" cy="115" r="5" fill="#047857"/>
+    <circle cx="422" cy="108" r="5" fill="#047857"/><circle cx="436" cy="116" r="5" fill="#047857"/>
+    <circle cx="403" cy="130" r="5" fill="#047857"/><circle cx="418" cy="128" r="5" fill="#047857"/>
+    <circle cx="433" cy="134" r="5" fill="#047857"/><circle cx="445" cy="126" r="5" fill="#047857"/>
+    <circle cx="410" cy="145" r="5" fill="#047857"/><circle cx="428" cy="146" r="5" fill="#047857"/>
+    <text x="421" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">침강용적(F=Vu/V0) 큼!</text>
+    <text x="324" y="192" font-size="10.5" fill="#1e293b">• 느슨한 망상구조 (제타전위 ↓)</text>
+    <text x="324" y="208" font-size="10.5" fill="#1e293b">• 침강속도 빠름 / 상등액 투명</text>
+    <text x="324" y="224" font-size="10.5" font-weight="700" fill="#047857">• 케이킹(Caking) 없음!</text>
+    <text x="324" y="240" font-size="10.5" font-weight="700" fill="#047857">• 살짝 흔들면 즉시 재분산 O</text>
+    <text x="324" y="256" font-size="10" fill="#475569">• 전해질·계면활성제·고분자로 유도</text>
+
+    <!-- Right: Deflocculated -->
+    <rect x="544" y="16" width="218" height="252" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.8"/>
+    <text x="653" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9f1239">③ 해교체 (Deflocculated) ⚠️케이킹</text>
+    <!-- Bottle -->
+    <rect x="613" y="50" width="80" height="106" rx="10" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+    <rect x="615" y="52" width="76" height="82" rx="6" fill="#ffe4e6"/>
+    <text x="653" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">상등액 흐림</text>
+    <!-- Hard cake at bottom -->
+    <rect x="615" y="134" width="76" height="20" rx="3" fill="#9f1239"/>
+    <text x="653" y="148" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">단단한 케이크</text>
+    <text x="653" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">침강용적(F) 매우 작음!</text>
+    <text x="556" y="192" font-size="10.5" fill="#1e293b">• 입자 개별 분산 (제타전위 ↑)</text>
+    <text x="556" y="208" font-size="10.5" fill="#1e293b">• 침강속도 느림 / 상등액 혼탁</text>
+    <text x="556" y="224" font-size="10.5" font-weight="700" fill="#be123c">• 바닥에 치밀한 케이킹(Caking)!</text>
+    <text x="556" y="240" font-size="10.5" font-weight="700" fill="#be123c">• 흔들어도 재분산 불가 X</text>
+    <text x="556" y="256" font-size="10" fill="#475569">• 장기보관 시 용량 부정확</text>
+  </svg>`
+};
+
+window.SVG_DIAGRAMS.aerosol_inhaler_structure = {
+  title: "에어로솔제(2상·3상 가압용기) & 흡입제 3종 (MDI · DPI · 네뷸라이저) 폐 침착 도해",
+  caption: "에어로솔제 = 내압성 밀봉용기(밸브·딥튜브·추진제)! 폐포/기관지 도달 최적 입자경 = 1~5 μm (≥10μm는 구인두 침착, ≤0.5μm는 호기로 배출!)",
+  svg: `<svg viewBox="0 0 780 280" xmlns="http://www.w3.org/2000/svg" class="edu-svg">
+    <rect width="780" height="280" rx="12" fill="#fafbfc" stroke="#e2e8f0"/>
+    <!-- Left: 2-phase Aerosol Canister -->
+    <rect x="18" y="16" width="230" height="248" rx="10" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.6"/>
+    <text x="133" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0369a1">① 에어로솔제 (2상 용액계)</text>
+    <!-- Canister -->
+    <rect x="85" y="72" width="96" height="136" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2.2"/>
+    <!-- Actuator + Valve -->
+    <rect x="115" y="50" width="36" height="22" rx="4" fill="#334155"/>
+    <path d="M 151 58 L 182 48 L 182 68 Z" fill="#38bdf8" opacity="0.6"/>
+    <text x="192" y="61" font-size="9.5" font-weight="700" fill="#0284c7">분무</text>
+    <!-- Vapor phase -->
+    <rect x="87" y="74" width="92" height="48" rx="10" fill="#e0f2fe"/>
+    <text x="133" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">기상 (추진제 증기)</text>
+    <!-- Liquid phase -->
+    <rect x="87" y="122" width="92" height="84" rx="8" fill="#bae6fd"/>
+    <text x="133" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#0c4a6e">액상 (약물+액화추진제)</text>
+    <!-- Dip tube -->
+    <line x1="133" y1="72" x2="133" y2="202" stroke="#1e293b" stroke-width="3"/>
+    <text x="133" y="226" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0369a1">• 밀봉용기(내압성) / 딥튜브·밸브</text>
+    <text x="133" y="242" text-anchor="middle" font-size="10" fill="#334155">• 액화가스(HFA, 일정압력) vs</text>
+    <text x="133" y="256" text-anchor="middle" font-size="10" fill="#334155">  압축가스(N₂·CO₂, 쓸수록 압력↓)</text>
+
+    <!-- Middle: Inhaler 3 Types -->
+    <rect x="262" y="16" width="256" height="248" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6"/>
+    <text x="390" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">② 흡입제 3대 제형 비교</text>
+
+    <rect x="276" y="50" width="228" height="62" rx="7" fill="#ffffff" stroke="#34d399"/>
+    <text x="286" y="68" font-size="11" font-weight="800" fill="#047857">1. 정량분무식 흡입제 (pMDI)</text>
+    <text x="286" y="84" font-size="10" fill="#334155">• 추진제(HFA) 사용, 정량밸브</text>
+    <text x="286" y="98" font-size="10" font-weight="700" fill="#dc2626">• 분사+흡입 동시조절 필요 → 스페이서 보완</text>
+
+    <rect x="276" y="120" width="228" height="62" rx="7" fill="#ffffff" stroke="#34d399"/>
+    <text x="286" y="138" font-size="11" font-weight="800" fill="#047857">2. 건조분말 흡입제 (DPI)</text>
+    <text x="286" y="154" font-size="10" fill="#334155">• 추진제 X! 환자 흡기류로 분말 흡입</text>
+    <text x="286" y="168" font-size="10" fill="#334155">• 유당 담체(캐리어) 사용 · 동시조절 불필요</text>
+
+    <rect x="276" y="190" width="228" height="62" rx="7" fill="#ffffff" stroke="#34d399"/>
+    <text x="286" y="208" font-size="11" font-weight="800" fill="#047857">3. 흡입액제 (네뷸라이저)</text>
+    <text x="286" y="224" font-size="10" fill="#334155">• 압축공기/초음파로 액제를 미스트화</text>
+    <text x="286" y="238" font-size="10" fill="#334155">• 소아·노인·중증환자(자발흡입 약할 때)</text>
+
+    <!-- Right: Particle size deposition -->
+    <rect x="532" y="16" width="230" height="248" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6"/>
+    <text x="647" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">③ 입자경별 호흡기 침착</text>
+
+    <rect x="548" y="54" width="198" height="44" rx="7" fill="#fee2e2" stroke="#f87171"/>
+    <text x="647" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">&gt; 10 μm (너무 큼)</text>
+    <text x="647" y="89" text-anchor="middle" font-size="10.2" fill="#7f1d1d">구인두·상기도에 충돌 침착(삼켜짐)</text>
+
+    <rect x="548" y="108" width="198" height="72" rx="7" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+    <text x="647" y="128" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">★ 1 ~ 5 μm (최적!)</text>
+    <text x="647" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">세기관지 · 폐포 깊이 도달!</text>
+    <text x="647" y="164" text-anchor="middle" font-size="9.8" fill="#166534">중력 침강으로 국소·전신 흡수 극대화</text>
+
+    <rect x="548" y="190" width="198" height="58" rx="7" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="647" y="210" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">&lt; 0.5 μm (너무 작음)</text>
+    <text x="647" y="227" text-anchor="middle" font-size="10.2" fill="#475569">브라운 운동 → 침착 안 되고</text>
+    <text x="647" y="241" text-anchor="middle" font-size="10.2" font-weight="700" fill="#475569">숨 내쉴 때(호기) 그대로 배출!</text>
+  </svg>`
+};
+
+window.SVG_DIAGRAMS.suppository_bases = {
+  title: "좌제 직장 혈관 해부 (초회통과 회피) & 유지성(카카오지) vs 수용성(PEG) 기제 비교",
+  caption: "직장 하부·중부 정맥은 하대정맥으로 직행하여 간 초회통과 회피! (상부 정맥은 간문맥 경유!). 카카오지는 β형 결정다형 → 급냉 금지!",
+  svg: `<svg viewBox="0 0 780 265" xmlns="http://www.w3.org/2000/svg" class="edu-svg">
+    <rect width="780" height="265" rx="12" fill="#fafbfc" stroke="#e2e8f0"/>
+    <!-- Left: Rectal Vein Anatomy -->
+    <rect x="18" y="16" width="265" height="233" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.6"/>
+    <text x="150" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">① 직장 부위별 정맥 경로</text>
+    <!-- Rectum diagram -->
+    <rect x="44" y="54" width="66" height="168" rx="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <line x1="44" y1="112" x2="110" y2="112" stroke="#7c3aed" stroke-dasharray="4,3"/>
+    <text x="77" y="86" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">직장 상부</text>
+    <text x="77" y="165" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">직장 중·하부</text>
+
+    <!-- Arrows -->
+    <line x1="110" y1="84" x2="152" y2="84" stroke="#dc2626" stroke-width="2.2"/>
+    <polygon points="154,84 146,80 146,88" fill="#dc2626"/>
+    <rect x="156" y="60" width="114" height="48" rx="7" fill="#fee2e2" stroke="#f87171"/>
+    <text x="213" y="78" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">간문맥 → 간</text>
+    <text x="213" y="96" text-anchor="middle" font-size="9.8" fill="#991b1b">초회통과 받음!</text>
+
+    <line x1="110" y1="164" x2="152" y2="164" stroke="#059669" stroke-width="2.2"/>
+    <polygon points="154,164 146,160 146,168" fill="#059669"/>
+    <rect x="156" y="136" width="114" height="58" rx="7" fill="#dcfce7" stroke="#22c55e"/>
+    <text x="213" y="156" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">하대정맥 직행</text>
+    <text x="213" y="173" text-anchor="middle" font-size="10" font-weight="800" fill="#047857">★ 초회통과 회피!</text>
+    <text x="213" y="187" text-anchor="middle" font-size="9.2" fill="#065f46">(전체 약 50% 회피)</text>
+
+    <text x="150" y="238" text-anchor="middle" font-size="9.8" font-weight="700" fill="#5b21b6">소아·구토·무의식 환자 투여 유리</text>
+
+    <!-- Middle: Cocoa butter -->
+    <rect x="298" y="16" width="228" height="233" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+    <text x="412" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">② 유지성 기제 (카카오지·위텝솔)</text>
+    <text x="310" y="64" font-size="10.8" font-weight="800" fill="#b45309">• 체온(30~36℃)에서 용융(녹음)</text>
+    <text x="310" y="84" font-size="10.5" fill="#1e293b">• KP 붕해시험: 물 30분 이내</text>
+    <text x="310" y="104" font-size="10.5" font-weight="700" fill="#dc2626">• 결정다형 (α·β·β'·γ) 4종!</text>
+    <text x="318" y="120" font-size="10" fill="#334155">- 안정형 = β형 (융점 34~35℃)</text>
+    <text x="318" y="135" font-size="10" fill="#334155">- 과열(≥36℃) 후 급냉 시 불안정</text>
+    <text x="318" y="150" font-size="10" fill="#334155">  α형 생성(융점 22℃→실온서 녹음)</text>
+    <text x="310" y="172" font-size="10.5" fill="#1e293b">• 융점 강하 약물(포수클로랄·페놀):</text>
+    <text x="318" y="187" font-size="10" fill="#334155">  백납·경납 첨가로 융점 보정</text>
+    <text x="310" y="208" font-size="10.5" font-weight="700" fill="#0369a1">• 냉소(냉장) 보관 / 친수성 약물 방출↑</text>
+    <text x="310" y="228" font-size="10" fill="#64748b">• 위텝솔(Witepsol): 산패·결정다형 개선</text>
+
+    <!-- Right: PEG -->
+    <rect x="540" y="16" width="222" height="233" rx="10" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.6"/>
+    <text x="651" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0369a1">③ 수용성 기제 (PEG · 글리세로젤라틴)</text>
+    <text x="552" y="64" font-size="10.8" font-weight="800" fill="#0284c7">• 직장액에 용해(녹아 없어짐)</text>
+    <text x="552" y="84" font-size="10.5" fill="#1e293b">• KP 붕해시험: 물 60분 이내</text>
+    <text x="552" y="104" font-size="10.5" fill="#1e293b">• 융점 42~60℃ → 상온 보관 가능!</text>
+    <text x="552" y="124" font-size="10.5" fill="#1e293b">• 결정다형 X / 산패 X / 곰팡이 X</text>
+    <text x="552" y="146" font-size="10.5" font-weight="700" fill="#dc2626">• 흡습성 → 직장 점막 자극 가능</text>
+    <text x="560" y="162" font-size="10" fill="#334155">(삽입 전 물에 살짝 적셔 사용)</text>
+    <text x="552" y="184" font-size="10.5" font-weight="700" fill="#dc2626">• 배합금기: 아스피린·벤조카인·</text>
+    <text x="560" y="199" font-size="10" fill="#dc2626">탄닌산·페놀·설폰아미드</text>
+    <text x="552" y="224" font-size="10" fill="#475569">• 친유성 약물 방출에 유리</text>
+  </svg>`
+};
+
+window.SVG_DIAGRAMS.sterilization_isotonic = {
+  title: "5대 멸균법(조건·지표균·대상) & 적혈구 삼투압(등장 0.52℃) 도해",
+  caption: "고압증기(121℃ 20분, G. stearothermophilus) / 건열(150~160℃, 바셀린·유리, B. atrophaeus) / 가스(EO, 열·습기 민감 플라스틱·분말생약) / 여과(0.22μm, 열민감 주사액)!",
+  svg: `<svg viewBox="0 0 780 280" xmlns="http://www.w3.org/2000/svg" class="edu-svg">
+    <rect width="780" height="280" rx="12" fill="#fafbfc" stroke="#e2e8f0"/>
+    <!-- Left: 5 Sterilization Methods -->
+    <text x="250" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">① 5대 멸균법 핵심 비교</text>
+
+    <rect x="18" y="34" width="465" height="42" rx="7" fill="#eff6ff" stroke="#60a5fa"/>
+    <text x="28" y="52" font-size="11.2" font-weight="800" fill="#1d4ed8">고압증기멸균 (습열)</text>
+    <text x="155" y="52" font-size="10.5" font-weight="700" fill="#0f172a">121℃ 15~20분 (단백질 응고·변성)</text>
+    <text x="28" y="68" font-size="9.8" fill="#475569">대상: 수성주사제·배지·유리 / 지표균: Geobacillus stearothermophilus</text>
+
+    <rect x="18" y="82" width="465" height="42" rx="7" fill="#fffbeb" stroke="#f59e0b"/>
+    <text x="28" y="100" font-size="11.2" font-weight="800" fill="#b45309">건열멸균 (산화)</text>
+    <text x="155" y="100" font-size="10.5" font-weight="700" fill="#0f172a">150~160℃ 1~2h / 발열성제거 250℃ 30분!</text>
+    <text x="28" y="116" font-size="9.8" fill="#475569">대상: 바셀린(안연고)·유성주사·유리기구 / 지표균: Bacillus atrophaeus</text>
+
+    <rect x="18" y="130" width="465" height="42" rx="7" fill="#ecfdf5" stroke="#34d399"/>
+    <text x="28" y="148" font-size="11.2" font-weight="800" fill="#065f46">가스멸균 (EO 가스)</text>
+    <text x="155" y="148" font-size="10.5" font-weight="700" fill="#0f172a">에틸렌옥시드 (알킬화) · 저온 멸균</text>
+    <text x="28" y="164" font-size="9.8" fill="#475569">대상: 열·습기 민감 플라스틱·고무·분말생약 / 지표균: Bacillus atrophaeus</text>
+
+    <rect x="18" y="178" width="465" height="42" rx="7" fill="#f5f3ff" stroke="#a78bfa"/>
+    <text x="28" y="196" font-size="11.2" font-weight="800" fill="#6d28d9">여과멸균 (무균여과)</text>
+    <text x="155" y="196" font-size="10.5" font-weight="700" fill="#0f172a">0.22 μm 멤브레인필터 (물리적 제거)</text>
+    <text x="28" y="212" font-size="9.8" fill="#475569">대상: 열불안정 주사액(효소·항생제·비타민) / 지표균: Brevundimonas diminuta</text>
+
+    <rect x="18" y="226" width="465" height="42" rx="7" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="28" y="244" font-size="11.2" font-weight="800" fill="#be123c">방사선멸균 (γ선)</text>
+    <text x="155" y="244" font-size="10.5" font-weight="700" fill="#0f172a">Co-60 감마선 (DNA 파괴 · 포장상태 투과)</text>
+    <text x="28" y="260" font-size="9.8" fill="#475569">대상: 1회용 주사기·수술기구 / 지표균: Bacillus pumilus</text>
+
+    <!-- Right: Isotonicity & RBC -->
+    <rect x="498" y="14" width="266" height="254" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.6"/>
+    <text x="631" y="36" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">② 등장액(ΔTf = 0.52℃) &amp; 적혈구</text>
+
+    <!-- 3 RBC states -->
+    <circle cx="545" cy="84" r="24" fill="#fca5a5" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2"/>
+    <text x="545" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="#7f1d1d">용혈!</text>
+    <text x="545" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">저장액</text>
+    <text x="545" y="135" text-anchor="middle" font-size="9" fill="#64748b">&lt; 0.9% NaCl</text>
+
+    <ellipse cx="631" cy="84" rx="22" ry="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+    <ellipse cx="631" cy="84" rx="9" ry="5" fill="#fca5a5"/>
+    <text x="631" y="122" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">★ 등장액</text>
+    <text x="631" y="135" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0f766e">0.9% NaCl</text>
+
+    <polygon points="717,64 725,74 737,72 730,84 738,95 724,94 717,104 710,94 696,95 704,84 697,72 709,74" fill="#f87171" stroke="#b91c1c" stroke-width="1.6"/>
+    <text x="717" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">고장액</text>
+    <text x="717" y="135" text-anchor="middle" font-size="9" fill="#64748b">수축(위축)</text>
+
+    <!-- Key Numbers -->
+    <rect x="512" y="148" width="238" height="108" rx="8" fill="#ffffff" stroke="#99f6e4"/>
+    <text x="522" y="167" font-size="10.8" font-weight="800" fill="#0f766e">필수 등장 농도 (빙점강하 0.52℃)</text>
+    <text x="522" y="185" font-size="10.2" fill="#1e293b">• NaCl: 0.9% / 포도당·만니톨: 5.0%</text>
+    <text x="522" y="201" font-size="10.2" fill="#1e293b">• 붕산: 1.9% / 생리식염수 ≈ 286 mOsm</text>
+    <text x="522" y="220" font-size="10.2" font-weight="800" fill="#1d4ed8">• 빙점강하법: W = (0.52 - a) / b</text>
+    <text x="522" y="236" font-size="10.2" font-weight="800" fill="#7c3aed">• NaCl 당량법: 0.9g - (약물g × E)</text>
+    <text x="522" y="250" font-size="9.5" fill="#64748b">(100mL 기준 추가할 NaCl 양)</text>
+  </svg>`
+};
+
+window.SVG_DIAGRAMS.unit_operations_dry_filter = {
+  title: "건조(동결건조 삼중점 승화 · 분무 · 유동층) & 여과(표면 · 심층 · 멤브레인) 도해",
+  caption: "동결건조 = 물의 삼중점(0.01℃, 4.58 mmHg) 이하에서 얼음→수증기 승화(열불안정 바이오·주사제 최적!). 무균여과 = 0.22 μm 멤브레인!",
+  svg: `<svg viewBox="0 0 780 265" xmlns="http://www.w3.org/2000/svg" class="edu-svg">
+    <rect width="780" height="265" rx="12" fill="#fafbfc" stroke="#e2e8f0"/>
+    <!-- Left: Water Phase Diagram & Freeze Drying -->
+    <rect x="18" y="16" width="368" height="233" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+    <text x="202" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">① 동결건조 (Freeze Drying) 상평형도</text>
+
+    <!-- Phase Axes -->
+    <line x1="58" y1="204" x2="232" y2="204" stroke="#334155" stroke-width="1.8"/>
+    <line x1="58" y1="204" x2="58" y2="56" stroke="#334155" stroke-width="1.8"/>
+    <text x="145" y="222" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">온도 (T)</text>
+    <text x="34" y="132" text-anchor="middle" font-size="10" font-weight="700" fill="#475569" transform="rotate(-90 34 132)">압력 (P)</text>
+
+    <!-- Phase Curves -->
+    <path d="M 62 198 Q 112 182, 138 148" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+    <line x1="138" y1="148" x2="132" y2="62" stroke="#0284c7" stroke-width="2.2"/>
+    <path d="M 138 148 Q 178 118, 224 68" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+    <circle cx="138" cy="148" r="4.5" fill="#dc2626"/>
+    <text x="172" y="152" font-size="9.5" font-weight="800" fill="#dc2626">삼중점(0.01℃)</text>
+
+    <text x="90" y="106" font-size="11" font-weight="800" fill="#1e40af">고체(얼음)</text>
+    <text x="166" y="96" font-size="11" font-weight="800" fill="#0369a1">액체(물)</text>
+    <text x="175" y="186" font-size="11" font-weight="800" fill="#64748b">기체(수증기)</text>
+
+    <!-- Sublimation Arrow -->
+    <path d="M 96 174 L 154 174" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="4,2"/>
+    <polygon points="158,174 149,170 149,178" fill="#dc2626"/>
+    <text x="125" y="167" text-anchor="middle" font-size="9.8" font-weight="800" fill="#dc2626">승화!</text>
+
+    <!-- Right Notes inside left box -->
+    <text x="244" y="74" font-size="10.5" font-weight="800" fill="#0f172a">건조법 핵심 비교</text>
+    <text x="244" y="94" font-size="10" font-weight="700" fill="#dc2626">• 동결건조:</text>
+    <text x="248" y="108" font-size="9.6" fill="#334155">다공성·재용해 최고,</text>
+    <text x="248" y="121" font-size="9.6" fill="#334155">열민감 바이오·주사제</text>
+    <text x="244" y="142" font-size="10" font-weight="700" fill="#047857">• 분무건조(Spray):</text>
+    <text x="248" y="156" font-size="9.6" fill="#334155">액적 순간건조, 구형</text>
+    <text x="248" y="169" font-size="9.6" fill="#334155">분말·유동성↑</text>
+    <text x="244" y="190" font-size="10" font-weight="700" fill="#1d4ed8">• 유동층건조:</text>
+    <text x="248" y="204" font-size="9.6" fill="#334155">열풍 부유·빠르고 균일</text>
+    <text x="244" y="226" font-size="9.6" fill="#64748b">• 진공건조: 감압 저온</text>
+
+    <!-- Right: Filtration -->
+    <rect x="400" y="16" width="362" height="233" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6"/>
+    <text x="581" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">② 여과 기전 3종 &amp; 청정실(HEPA)</text>
+
+    <rect x="416" y="50" width="330" height="54" rx="7" fill="#ffffff" stroke="#34d399"/>
+    <text x="426" y="68" font-size="11" font-weight="800" fill="#047857">1. 표면여과 / 멤브레인필터 (체질)</text>
+    <text x="426" y="84" font-size="10" fill="#334155">• 0.22 μm = 무균여과(세균 제거) / 0.45 μm = 입자·미생물 포집</text>
+    <text x="426" y="98" font-size="10" fill="#334155">• 완전성 시험 = 버블포인트(Bubble Point) 시험!</text>
+
+    <rect x="416" y="112" width="330" height="54" rx="7" fill="#ffffff" stroke="#34d399"/>
+    <text x="426" y="130" font-size="11" font-weight="800" fill="#047857">2. 심층여과 (Depth) &amp; 케이크여과</text>
+    <text x="426" y="146" font-size="10" fill="#334155">• 필터 내부 구불구불한 통로에 흡착·포집 (섬유·소결유리)</text>
+    <text x="426" y="160" font-size="10" fill="#334155">• 여과조제(규조토·셀라이트): 점성/미세입자 막힘 방지!</text>
+
+    <rect x="416" y="174" width="330" height="62" rx="7" fill="#f0f9ff" stroke="#38bdf8"/>
+    <text x="426" y="192" font-size="11" font-weight="800" fill="#0369a1">3. 초여과(UF) &amp; HEPA 필터</text>
+    <text x="426" y="208" font-size="10" fill="#334155">• 초여과(10~100Å): 콜로이드·발열성물질(엔도톡신) 분리</text>
+    <text x="426" y="224" font-size="10" font-weight="700" fill="#0369a1">• HEPA 필터: 0.3 μm 입자 99.97% 이상 제거 (무균실 층류!)</text>
+  </svg>`
+};
+
+
+window.SVG_DIAGRAMS.herbal_percolation_pills = {
+  title: "생약 퍼콜레이션(Percolator) 장치 단면 & 침출용매 · 환제 제조 도해",
+  caption: "퍼콜레이션: 1침출제(생약 팽윤!) → 2침출제(연속 유출, 틴크제 1~3mL/분!). 수지·점액질(유향·몰약·노회·안식향) 부적합!",
+  svg: `<svg viewBox="0 0 780 265" xmlns="http://www.w3.org/2000/svg" class="edu-svg">
+    <rect width="780" height="265" rx="12" fill="#fafbfc" stroke="#e2e8f0"/>
+    <!-- Left: Percolator -->
+    <rect x="18" y="16" width="248" height="233" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6"/>
+    <text x="142" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">① 퍼콜레이션 (Percolator)</text>
+    <!-- Funnel cylinder -->
+    <polygon points="88,54 196,54 166,184 118,184" fill="#ffffff" stroke="#047857" stroke-width="2"/>
+    <!-- Solvent layer -->
+    <polygon points="94,64 190,64 184,92 100,92" fill="#bae6fd"/>
+    <text x="142" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">침출용매 (항상 덮임)</text>
+    <!-- Herbal powder -->
+    <polygon points="100,92 184,92 170,158 114,158" fill="#fde68a"/>
+    <text x="142" y="128" text-anchor="middle" font-size="9.8" font-weight="800" fill="#92400e">팽윤된 생약층</text>
+    <!-- Cotton/filter -->
+    <polygon points="114,158 170,158 166,184 118,184" fill="#e2e8f0"/>
+    <text x="142" y="175" text-anchor="middle" font-size="8.8" fill="#475569">탈지면·여과지</text>
+    <!-- Valve + Drops -->
+    <rect x="134" y="184" width="16" height="16" fill="#334155"/>
+    <circle cx="142" cy="210" r="3.5" fill="#0284c7"/>
+    <text x="142" y="232" text-anchor="middle" font-size="10.2" font-weight="800" fill="#047857">틴크제 유출량: 1~3 mL/분 (25국시!)</text>
+    <text x="142" y="245" text-anchor="middle" font-size="9.4" fill="#dc2626">수지·점액질(유향·몰약·노회) 부적합!</text>
+
+    <!-- Middle: Extraction Solvents -->
+    <rect x="280" y="16" width="234" height="233" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+    <text x="397" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">② 생약 침출용매 선택 핵심</text>
+    <text x="292" y="64" font-size="10.6" font-weight="800" fill="#dc2626">• 산성 용매 (묽은산):</text>
+    <text x="302" y="80" font-size="10" fill="#334155">알칼로이드 추출 (염 형성→가용화)</text>
+    <text x="292" y="102" font-size="10.6" font-weight="800" fill="#0f766e">• 염기성 용매 (암모니아수):</text>
+    <text x="302" y="118" font-size="10" fill="#334155">사포닌 추출 (감초·원지)</text>
+    <text x="292" y="140" font-size="10.6" font-weight="800" fill="#7c3aed">• 글리세린 첨가:</text>
+    <text x="302" y="156" font-size="10" fill="#334155">탄닌산 침전 방지·안정화</text>
+    <text x="292" y="178" font-size="10.6" font-weight="800" fill="#b45309">• 아세톤 · 에테르:</text>
+    <text x="302" y="194" font-size="10" fill="#334155">지질 많은 생약(행인·맥각) 탈지!</text>
+    <text x="292" y="216" font-size="10.6" font-weight="800" fill="#1d4ed8">• 에탄올 (알코올):</text>
+    <text x="302" y="232" font-size="10" fill="#334155">전분·고무·단백질 불용(제거) + 방부</text>
+
+    <!-- Right: Herbal Pills & Decoctions -->
+    <rect x="528" y="16" width="234" height="233" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6"/>
+    <text x="645" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">③ 한약 환제 · 전고제 결함</text>
+    <text x="540" y="64" font-size="10.6" font-weight="800" fill="#92400e">• 밀환 (꿀 결합제):</text>
+    <text x="550" y="80" font-size="10" fill="#334155">연밀(정제꿀) 사용, 보윤·완효성</text>
+    <text x="540" y="102" font-size="10.6" font-weight="800" fill="#92400e">• 수환 (물·술·식초) / 호환 (풀):</text>
+    <text x="550" y="118" font-size="10" fill="#334155">수환=붕해 빠름 / 호환=붕해 느림(자극완화)</text>
+    <text x="540" y="142" font-size="10.6" font-weight="800" fill="#dc2626">• 반사 (返砂, 당 석출):</text>
+    <text x="550" y="158" font-size="10" fill="#334155">꿀·당이 결정 석출 → 연당(전화당) 방지!</text>
+    <text x="540" y="180" font-size="10.6" font-weight="800" fill="#dc2626">• 추피 (皺皮, 주름):</text>
+    <text x="550" y="196" font-size="10" fill="#334155">표면 급건조로 찌그러짐 → 서서히 건조</text>
+    <text x="540" y="218" font-size="10.6" font-weight="800" fill="#0369a1">• 생약 분쇄도 (전제·침제):</text>
+    <text x="550" y="234" font-size="9.8" fill="#334155">잎·꽃=조절(4호) / 피·근=중절 / 종자=세절</text>
+  </svg>`
+};
+
+window.SVG_DIAGRAMS.stability_kinetics = {
+  title: "의약품 안정성 · 반응속도론 (0차 vs 1차 그래프) & Arrhenius 온도 예측",
+  caption: "0차 반응(현탁제·점적정주): 반감기 t1/2 = C0/(2k0) 농도 비례! / 1차 반응(대부분 약물 분해·소실): t1/2 = 0.693/k1 농도 무관(일정)!",
+  svg: `<svg viewBox="0 0 780 260" xmlns="http://www.w3.org/2000/svg" class="edu-svg">
+    <rect width="780" height="260" rx="12" fill="#fafbfc" stroke="#e2e8f0"/>
+    <!-- Left: 0-order -->
+    <rect x="18" y="16" width="236" height="228" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="136" y="37" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">① 0차 반응 (Zero-Order)</text>
+    <line x1="48" y1="142" x2="224" y2="142" stroke="#334155" stroke-width="1.8"/>
+    <line x1="48" y1="142" x2="48" y2="54" stroke="#334155" stroke-width="1.8"/>
+    <line x1="48" y1="64" x2="210" y2="138" stroke="#2563eb" stroke-width="2.6"/>
+    <text x="34" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">C</text>
+    <text x="136" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">시간 (t)</text>
+    <text x="136" y="88" font-size="10" font-weight="700" fill="#1d4ed8">기울기 = -k₀</text>
+    <text x="30" y="178" font-size="10.5" font-weight="800" fill="#0f172a">• C = C₀ - k₀t (일정량 감소)</text>
+    <text x="30" y="196" font-size="10.5" font-weight="700" fill="#dc2626">• t₁/₂ = C₀ / (2k₀) (초기농도 비례)</text>
+    <text x="30" y="214" font-size="10.2" fill="#334155">• t₉₀ = 0.1 C₀ / k₀</text>
+    <text x="30" y="232" font-size="9.8" fill="#475569">• 예: 현탁제 분해, 점적정주(IV)</text>
+
+    <!-- Middle: 1st-order -->
+    <rect x="272" y="16" width="236" height="228" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+    <text x="390" y="37" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">② 1차 반응 (First-Order)</text>
+    <line x1="302" y1="142" x2="478" y2="142" stroke="#334155" stroke-width="1.8"/>
+    <line x1="302" y1="142" x2="302" y2="54" stroke="#334155" stroke-width="1.8"/>
+    <line x1="302" y1="64" x2="464" y2="138" stroke="#059669" stroke-width="2.6"/>
+    <text x="286" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">ln C</text>
+    <text x="390" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">시간 (t)</text>
+    <text x="392" y="88" font-size="10" font-weight="700" fill="#059669">기울기 = -k₁</text>
+    <text x="284" y="178" font-size="10.5" font-weight="800" fill="#0f172a">• ln C = ln C₀ - k₁t (일정비율 감소)</text>
+    <text x="284" y="196" font-size="10.5" font-weight="700" fill="#dc2626">• t₁/₂ = 0.693 / k₁ (농도 무관!)</text>
+    <text x="284" y="214" font-size="10.2" fill="#334155">• t₉₀ = 0.105 / k₁ (유효기간!)</text>
+    <text x="284" y="232" font-size="9.8" fill="#475569">• 예: 대부분 용액 가수분해·약물 소실</text>
+
+    <!-- Right: Arrhenius & Stability Testing -->
+    <rect x="526" y="16" width="236" height="228" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+    <text x="644" y="37" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">③ Arrhenius 식 &amp; 안정성시험</text>
+    <line x1="556" y1="142" x2="732" y2="142" stroke="#334155" stroke-width="1.8"/>
+    <line x1="556" y1="142" x2="556" y2="54" stroke="#334155" stroke-width="1.8"/>
+    <line x1="564" y1="64" x2="722" y2="136" stroke="#d97706" stroke-width="2.6"/>
+    <text x="540" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">ln k</text>
+    <text x="644" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">1 / T (절대온도 K)</text>
+    <text x="646" y="88" font-size="10" font-weight="700" fill="#b45309">기울기 = -Ea / R</text>
+    <text x="538" y="178" font-size="10.4" font-weight="800" fill="#92400e">• k = A · exp(-Ea / RT)</text>
+    <text x="538" y="196" font-size="10.2" font-weight="700" fill="#dc2626">• 가속시험: 40±2℃, 75±5% RH (6개월)</text>
+    <text x="538" y="214" font-size="10.2" font-weight="700" fill="#0369a1">• 장기보존: 25±2℃, 60±5% RH (12개월)</text>
+    <text x="538" y="232" font-size="9.8" fill="#475569">• 광분해 파장: 290~450 nm (차광!)</text>
+  </svg>`
+};
+
+window.SVG_DIAGRAMS.adme_absorption_transport = {
+  title: "소화관 pH 구배 · pH 분배가설 & 약물 막투과 4대 기전",
+  caption: "비이온형(지용성)이 막투과 유리! 약산(아스피린)은 산성 위에서 비이온형↑, 약염기는 소장에서 비이온형↑. 단, 표면적 압도적이라 대부분 소장에서 최대 흡수!",
+  svg: `<svg viewBox="0 0 780 265" xmlns="http://www.w3.org/2000/svg" class="edu-svg">
+    <rect width="780" height="265" rx="12" fill="#fafbfc" stroke="#e2e8f0"/>
+    <!-- Left: GI pH & pH-partition -->
+    <rect x="18" y="16" width="356" height="233" rx="10" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.6"/>
+    <text x="196" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0369a1">① 소화관 pH 구배 &amp; Henderson-Hasselbalch</text>
+
+    <!-- 3 GI boxes -->
+    <rect x="30" y="50" width="96" height="62" rx="8" fill="#fee2e2" stroke="#f87171"/>
+    <text x="78" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">위 (Stomach)</text>
+    <text x="78" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">pH 1.0 ~ 2.0</text>
+    <text x="78" y="100" text-anchor="middle" font-size="9.2" fill="#7f1d1d">약산 비이온형↑</text>
+
+    <rect x="140" y="50" width="110" height="62" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+    <text x="195" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">소장 ★최대흡수</text>
+    <text x="195" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">pH 5.5 ~ 7.5</text>
+    <text x="195" y="100" text-anchor="middle" font-size="9.2" fill="#166534">융모·미세융모 표면적↑</text>
+
+    <rect x="264" y="50" width="98" height="62" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="313" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">대장 · 직장</text>
+    <text x="313" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">pH 7.0 ~ 8.0</text>
+    <text x="313" y="100" text-anchor="middle" font-size="9.2" fill="#475569">수분 흡수·서방정</text>
+
+    <rect x="30" y="124" width="332" height="112" rx="8" fill="#ffffff" stroke="#bae6fd"/>
+    <text x="40" y="144" font-size="11" font-weight="800" fill="#0369a1">Henderson-Hasselbalch 식 (pH 분배가설)</text>
+    <text x="40" y="164" font-size="10.5" font-weight="700" fill="#dc2626">• 약산 (HA): pH = pKa + log([A⁻] / [HA])</text>
+    <text x="48" y="179" font-size="9.8" fill="#334155">→ pH &lt; pKa 일수록 비이온형 [HA] ↑ → 흡수 ↑</text>
+    <text x="40" y="199" font-size="10.5" font-weight="700" fill="#1d4ed8">• 약염기 (B): pH = pKa + log([B] / [BH⁺])</text>
+    <text x="48" y="214" font-size="9.8" fill="#334155">→ pH &gt; pKa 일수록 비이온형 [B] ↑ → 흡수 ↑</text>
+    <text x="40" y="230" font-size="9.6" font-weight="700" fill="#0f766e">★ 위배출속도(GER) 빠를수록 소장 도달 빨라 흡수 촉진!</text>
+
+    <!-- Right: 4 Membrane Transport Mechanisms -->
+    <rect x="388" y="16" width="374" height="233" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.6"/>
+    <text x="575" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">② 약물 생체막 투과 4대 기전 비교</text>
+
+    <rect x="402" y="50" width="168" height="90" rx="8" fill="#ffffff" stroke="#8b5cf6"/>
+    <text x="486" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">1. 수동확산 (Fick 1법칙)</text>
+    <text x="410" y="85" font-size="9.8" fill="#334155">• 고농도→저농도 (1차 속도)</text>
+    <text x="410" y="100" font-size="9.8" fill="#334155">• 에너지 X · 담체 X · 포화 X</text>
+    <text x="410" y="115" font-size="9.8" font-weight="700" fill="#1d4ed8">• 대부분 약물의 주 흡수기전!</text>
+    <text x="410" y="130" font-size="9.5" fill="#64748b">• 지용성·비이온형·저분자 유리</text>
+
+    <rect x="580" y="50" width="168" height="90" rx="8" fill="#ffffff" stroke="#ec4899"/>
+    <text x="664" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#be185d">2. 능동수송 (Active)</text>
+    <text x="588" y="85" font-size="9.8" fill="#334155">• 저농도→고농도 (역행 가능!)</text>
+    <text x="588" y="100" font-size="9.8" font-weight="700" fill="#dc2626">• ATP 에너지 O · 담체 O</text>
+    <text x="588" y="115" font-size="9.8" font-weight="700" fill="#dc2626">• 포화 O · 경쟁억제 O</text>
+    <text x="588" y="130" font-size="9.5" fill="#64748b">• L-Dopa·5-FU·아미노산·P-gp</text>
+
+    <rect x="402" y="150" width="168" height="86" rx="8" fill="#ffffff" stroke="#10b981"/>
+    <text x="486" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">3. 촉진확산 (Facilitated)</text>
+    <text x="410" y="185" font-size="9.8" fill="#334155">• 고농도→저농도 (ATP X!)</text>
+    <text x="410" y="200" font-size="9.8" font-weight="700" fill="#047857">• 담체 O · 포화 O · 경쟁억제 O</text>
+    <text x="410" y="215" font-size="9.5" fill="#64748b">• 예: 비타민 B₁₂, 포도당(GLUT)</text>
+
+    <rect x="580" y="150" width="168" height="86" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+    <text x="664" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">4. 세포내입 / 막공투과</text>
+    <text x="588" y="185" font-size="9.8" fill="#334155">• 음세포작용(Pinocytosis):</text>
+    <text x="594" y="199" font-size="9.5" fill="#475569">거대분자(인슐린·비타민A/D/E/K)</text>
+    <text x="588" y="216" font-size="9.8" fill="#334155">• 막공(Pore): 물·요소(MW&lt;100)</text>
+  </svg>`
+};
+
+window.SVG_DIAGRAMS.pk_formulas_1comp = {
+  title: "1-구획 약동학 모델 · 6대 핵심 공식 & 점적정주(IV Infusion) 항정상태(Css)",
+  caption: "항정상태(Css) 도달 시간은 오직 반감기(t1/2)에만 의존 (4~5 t1/2 = 94~97% 도달)! 투여속도(k0)를 2배로 올려도 Css 도달 시간은 변하지 않음!",
+  svg: `<svg viewBox="0 0 780 265" xmlns="http://www.w3.org/2000/svg" class="edu-svg">
+    <rect width="780" height="265" rx="12" fill="#fafbfc" stroke="#e2e8f0"/>
+    <!-- Left: 6 Core PK Formulas -->
+    <rect x="18" y="16" width="384" height="233" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.6"/>
+    <text x="210" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">① 시험 직결 1-구획 약동학 6대 공식</text>
+
+    <rect x="30" y="50" width="175" height="56" rx="7" fill="#ffffff" stroke="#a78bfa"/>
+    <text x="38" y="67" font-size="10.2" font-weight="800" fill="#6d28d9">1. 반감기 (t₁/₂)</text>
+    <text x="38" y="85" font-size="11.5" font-weight="800" fill="#0f172a">t₁/₂ = 0.693·Vd / CL</text>
+    <text x="38" y="99" font-size="9.2" fill="#64748b">Vd↑→t₁/₂↑ / CL↑→t₁/₂↓</text>
+
+    <rect x="215" y="50" width="175" height="56" rx="7" fill="#ffffff" stroke="#a78bfa"/>
+    <text x="223" y="67" font-size="10.2" font-weight="800" fill="#6d28d9">2. 분포용적 (Vd)</text>
+    <text x="223" y="85" font-size="11.5" font-weight="800" fill="#0f172a">Vd = Dose / C₀</text>
+    <text x="223" y="99" font-size="9.2" fill="#64748b">조직결합↑→Vd↑ / 혈장단백결합↑→Vd↓</text>
+
+    <rect x="30" y="114" width="175" height="56" rx="7" fill="#ffffff" stroke="#a78bfa"/>
+    <text x="38" y="131" font-size="10.2" font-weight="800" fill="#6d28d9">3. 총클리어런스 (CL)</text>
+    <text x="38" y="149" font-size="11.5" font-weight="800" fill="#0f172a">CL = ke·Vd = F·D/AUC</text>
+    <text x="38" y="163" font-size="9.2" fill="#64748b">CL_total = CL_R(신) + CL_H(간)</text>
+
+    <rect x="215" y="114" width="175" height="56" rx="7" fill="#ffffff" stroke="#a78bfa"/>
+    <text x="223" y="131" font-size="10.2" font-weight="800" fill="#6d28d9">4. 절대생체이용률 (F)</text>
+    <text x="223" y="149" font-size="11.2" font-weight="800" fill="#0f172a">F = (AUCpo·Div)/(AUCiv·Dpo)</text>
+    <text x="223" y="163" font-size="9.2" fill="#64748b">IV 기준 F=1 (100%)</text>
+
+    <rect x="30" y="178" width="175" height="56" rx="7" fill="#ffffff" stroke="#22c55e"/>
+    <text x="38" y="195" font-size="10.2" font-weight="800" fill="#047857">5. 부하용량 (DL)</text>
+    <text x="38" y="213" font-size="11.5" font-weight="800" fill="#0f172a">DL = (Css · Vd) / F</text>
+    <text x="38" y="227" font-size="9.2" fill="#047857">★ Vd에 의존! (신부전 시 불변)</text>
+
+    <rect x="215" y="178" width="175" height="56" rx="7" fill="#ffffff" stroke="#0284c7"/>
+    <text x="223" y="195" font-size="10.2" font-weight="800" fill="#0369a1">6. 유지용량 (DM)</text>
+    <text x="223" y="213" font-size="11.5" font-weight="800" fill="#0f172a">DM = (Css · CL · τ) / F</text>
+    <text x="223" y="227" font-size="9.2" fill="#0369a1">★ CL에 의존! (신부전 시 감량)</text>
+
+    <!-- Right: IV Infusion & Css -->
+    <rect x="416" y="16" width="346" height="233" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.6"/>
+    <text x="589" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">② 점적정주(IV Infusion) 항정상태 (Css)</text>
+
+    <!-- Axes -->
+    <line x1="452" y1="184" x2="740" y2="184" stroke="#334155" stroke-width="1.8"/>
+    <line x1="452" y1="184" x2="452" y2="56" stroke="#334155" stroke-width="1.8"/>
+    <!-- Css line -->
+    <line x1="452" y1="82" x2="736" y2="82" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="734" y="76" text-anchor="end" font-size="10.5" font-weight="800" fill="#dc2626">Css = k₀ / CL</text>
+
+    <!-- Exponential rise curve -->
+    <path d="M 452 184 Q 492 104, 595 86 T 732 82" fill="none" stroke="#0f766e" stroke-width="2.8"/>
+    <!-- Markers for t1/2 -->
+    <circle cx="492" cy="133" r="3.5" fill="#0f766e"/>
+    <text x="492" y="198" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">1t₁/₂</text>
+    <text x="506" y="136" font-size="9" fill="#0f766e">50%</text>
+
+    <circle cx="572" cy="95" r="3.5" fill="#0f766e"/>
+    <text x="572" y="198" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">3.3t₁/₂</text>
+    <text x="572" y="110" text-anchor="middle" font-size="9" fill="#0f766e">90%</text>
+
+    <circle cx="655" cy="84" r="4" fill="#dc2626"/>
+    <text x="655" y="198" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">5t₁/₂ (97%)</text>
+
+    <text x="430" y="220" font-size="10.2" font-weight="700" fill="#0f172a">• Css 도달시간 = 오직 t₁/₂에만 의존! (k₀와 무관)</text>
+    <text x="430" y="236" font-size="10.2" font-weight="700" fill="#0369a1">• 부하용량(DL=Css·Vd) 병용 시 즉시 Css 도달!</text>
+  </svg>`
+};
+
+window.SVG_DIAGRAMS.kp_dosage_tree = {
+  title: "대한약전(KP 12) 제제총칙 투여경로별 4대 분류 & 필수 시험법 연결 트리",
+  caption: "제제총칙은 '투여경로별 정의 + 필수 시험법(무균/불용성이물/금속성/광유/중금속5법)' 연결이 매년 국시 3~4문항 출제!",
+  svg: `<svg viewBox="0 0 780 280" xmlns="http://www.w3.org/2000/svg" class="edu-svg">
+    <rect width="780" height="280" rx="12" fill="#fafbfc" stroke="#e2e8f0"/>
+    <text x="390" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">대한약전 제제총칙 4대 투여경로별 제형 &amp; 필수 시험법 맵</text>
+
+    <!-- Col 1: Oral Solid -->
+    <rect x="16" y="38" width="180" height="226" rx="9" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="106" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">① 경구 고형·구강제</text>
+    <text x="26" y="77" font-size="10" fill="#1e293b">• 정제 · 캡슐제 · 환제</text>
+    <text x="26" y="93" font-size="10" fill="#1e293b">• 과립제 · 산제 (입도시험!)</text>
+    <text x="26" y="109" font-size="10" fill="#1e293b">• 구강: 설하·박칼·트로키</text>
+    <text x="26" y="125" font-size="10" fill="#1e293b">• 경구액제: 시럽·엘릭서(감미+</text>
+    <text x="34" y="139" font-size="9.5" fill="#475569">에탄올)·레모네이드(산미)</text>
+    <line x1="26" y1="150" x2="186" y2="150" stroke="#93c5fd"/>
+    <text x="26" y="166" font-size="10" font-weight="800" fill="#dc2626">★ 필수 시험법:</text>
+    <text x="26" y="182" font-size="9.8" fill="#1e293b">• 제제균일성 (25mg·25%)</text>
+    <text x="26" y="198" font-size="9.8" fill="#1e293b">• 붕해시험 / 용출시험</text>
+    <text x="26" y="214" font-size="9.8" fill="#1e293b">• 입도시험 (과립/산제)</text>
+    <text x="26" y="232" font-size="9.5" font-weight="700" fill="#0369a1">• 시럽: 백당/감미료 점조액</text>
+    <text x="26" y="248" font-size="9.5" fill="#475569">• 엑스·유동엑스=중금속5법!</text>
+
+    <!-- Col 2: Parenteral / Sterile -->
+    <rect x="206" y="38" width="180" height="226" rx="9" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+    <text x="296" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">② 주사 · 투석 · 관류</text>
+    <text x="216" y="77" font-size="10" fill="#1e293b">• 주사제 (밀봉용기!)</text>
+    <text x="216" y="93" font-size="10" fill="#1e293b">  - 현탁≤150μm(혈관·척수X)</text>
+    <text x="216" y="109" font-size="10" fill="#1e293b">  - 유탁≤7μm(척수X)</text>
+    <text x="216" y="125" font-size="10" fill="#1e293b">• 복막투석제 (무균·엔도톡신)</text>
+    <text x="216" y="141" font-size="10" fill="#1e293b">• 혈액투석제 (비무균!)</text>
+    <text x="216" y="157" font-size="10" fill="#1e293b">• 관류제 · 이식제 (무균!)</text>
+    <line x1="216" y1="168" x2="376" y2="168" stroke="#fda4af"/>
+    <text x="216" y="184" font-size="10" font-weight="800" fill="#be123c">★ 필수 시험법:</text>
+    <text x="216" y="200" font-size="9.8" fill="#1e293b">• 무균 + 발열성/엔도톡신</text>
+    <text x="216" y="216" font-size="9.8" fill="#1e293b">• 불용성이물(육안) · 미립자</text>
+    <text x="216" y="232" font-size="9.8" fill="#1e293b">• 실용량시험 · 광유(비수성)</text>
+    <text x="216" y="248" font-size="9.5" font-weight="700" fill="#be123c">• 착색제 첨가 금지!</text>
+
+    <!-- Col 3: Ophthalmic / Skin -->
+    <rect x="396" y="38" width="180" height="226" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+    <text x="486" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">③ 안과 · 피부적용제</text>
+    <text x="406" y="77" font-size="10" font-weight="700" fill="#047857">• 점안제 (무균 · 불용성이물</text>
+    <text x="414" y="91" font-size="9.5" fill="#1e293b">3000~5000lx · 광유 · 미립자)</text>
+    <text x="406" y="109" font-size="10" font-weight="700" fill="#047857">• 안연고제 (무균 · ≤75μm ·</text>
+    <text x="414" y="123" font-size="9.5" fill="#dc2626">금속성이물 ≥50μm 현미경!)</text>
+    <text x="406" y="141" font-size="10" fill="#1e293b">• 연고제 · 크림제 · 겔제</text>
+    <text x="406" y="157" font-size="10" fill="#1e293b">• 경피흡수제 (전신! 방출+균일)</text>
+    <text x="406" y="173" font-size="10" fill="#1e293b">• 첩부제 (국소 · 포/필름)</text>
+    <text x="406" y="189" font-size="10" fill="#1e293b">• 카타플라스마 (국소 습포·물)</text>
+    <text x="406" y="205" font-size="10" fill="#1e293b">• 리니멘트 (문질러 바름)</text>
+    <text x="406" y="221" font-size="10" fill="#1e293b">• 로션 (현탁·유화 액상)</text>
+    <text x="406" y="246" font-size="9.5" font-weight="700" fill="#dc2626">★ 외용 피부=제제균일성 X!</text>
+
+    <!-- Col 4: Mucosal / Inhalation / Herbal -->
+    <rect x="586" y="38" width="178" height="226" rx="9" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+    <text x="675" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">④ 점막 · 흡입 · 생약</text>
+    <text x="596" y="77" font-size="10" fill="#1e293b">• 좌제 (직장·질, 붕해30/60)</text>
+    <text x="596" y="93" font-size="10" fill="#1e293b">• 질정 · 질좌제</text>
+    <text x="596" y="109" font-size="10" fill="#1e293b">• 점비제 · 점이제</text>
+    <text x="596" y="125" font-size="10" fill="#1e293b">• 흡입제 (폐·기관지 송달)</text>
+    <text x="596" y="141" font-size="10" fill="#1e293b">• 에어로솔 (내압 밀봉용기!)</text>
+    <line x1="596" y1="154" x2="754" y2="154" stroke="#fcd34d"/>
+    <text x="596" y="172" font-size="10" font-weight="800" fill="#92400e">★ 생약 침출제제:</text>
+    <text x="596" y="188" font-size="9.8" fill="#1e293b">• 엑스제 (연조/건조, 중금속5)</text>
+    <text x="596" y="204" font-size="9.8" fill="#1e293b">• 유동엑스 (1mL=생약1g)</text>
+    <text x="596" y="220" font-size="9.8" fill="#1e293b">• 틴크제 (에탄올, 침출/퍼콜)</text>
+    <text x="596" y="236" font-size="9.8" fill="#1e293b">• 주정제 · 방향수제</text>
+    <text x="596" y="252" font-size="9.5" fill="#475569">• 전제(끓임) vs 침제(열탕)</text>
+  </svg>`
+};
+
+window.SVG_DIAGRAMS.kp_instrumental_analysis = {
+  title: "대한약전(KP 12) 기기분석 총괄 비교 (GC · LC · AAS · ICP · UV · IR · NMR)",
+  caption: "매년 출제 함정 1순위: GC 검출기(FID·TCD·ECD·FPD) vs LC 검출기(UV-Vis·형광·시차굴절·화학발광)! NMR = 라디오파(ppm), IR = 적외선(cm⁻¹)!",
+  svg: `<svg viewBox="0 0 780 265" xmlns="http://www.w3.org/2000/svg" class="edu-svg">
+    <rect width="780" height="265" rx="12" fill="#fafbfc" stroke="#e2e8f0"/>
+    <!-- Left: GC vs LC -->
+    <rect x="18" y="16" width="368" height="233" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+    <text x="202" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">① 크로마토그래피 (GC vs LC vs SEC)</text>
+
+    <rect x="30" y="50" width="166" height="120" rx="8" fill="#ffffff" stroke="#3b82f6"/>
+    <text x="113" y="68" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1d4ed8">GC (기체크로마토)</text>
+    <text x="38" y="85" font-size="9.8" fill="#334155">• 기화 가능·휘발성 검체</text>
+    <text x="38" y="100" font-size="9.8" font-weight="700" fill="#dc2626">• 검출기: FID(불꽃이온화),</text>
+    <text x="44" y="114" font-size="9.8" font-weight="700" fill="#dc2626">TCD(열전도), ECD(전자),</text>
+    <text x="44" y="128" font-size="9.8" font-weight="700" fill="#dc2626">FPD(염광), NPD, MS</text>
+    <text x="38" y="146" font-size="9.5" fill="#0369a1">• 적용: 잔류용매시험,</text>
+    <text x="44" y="160" font-size="9.5" fill="#0369a1">알코올수 제2법!</text>
+
+    <rect x="206" y="50" width="168" height="120" rx="8" fill="#ffffff" stroke="#10b981"/>
+    <text x="290" y="68" text-anchor="middle" font-size="11.2" font-weight="800" fill="#047857">LC (액체크로마토)</text>
+    <text x="214" y="85" font-size="9.8" fill="#334155">• 액상·비휘발성·열불안정</text>
+    <text x="214" y="100" font-size="9.8" font-weight="700" fill="#047857">• 검출기: UV-Vis(자외가시),</text>
+    <text x="220" y="114" font-size="9.8" font-weight="700" fill="#047857">형광, 시차굴절(RI),</text>
+    <text x="220" y="128" font-size="9.8" font-weight="700" fill="#047857">전기화학, 화학발광, MS</text>
+    <text x="214" y="146" font-size="9.5" fill="#475569">• 역상(C18): 극성 먼저 용출</text>
+    <text x="214" y="160" font-size="9.5" fill="#475569">• 완전분리: 분리도(Rs) ≥1.5</text>
+
+    <rect x="30" y="178" width="344" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="40" y="196" font-size="10.2" font-weight="800" fill="#334155">• SEC (크기배제): 큰 분자 먼저 용출! (유기=GPC / 수용성=GFC)</text>
+    <text x="40" y="212" font-size="10.2" font-weight="700" fill="#334155">• TLC (박층): Rf = 검체 이동거리 / 용매선단 이동거리 (0~1)</text>
+    <text x="40" y="228" font-size="10" fill="#475569">• 피크면적 = 반치폭법 · 자동적분법 / S/N비 = 2H/h</text>
+
+    <!-- Right: Spectroscopy & Elemental -->
+    <rect x="400" y="16" width="362" height="233" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.6"/>
+    <text x="581" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">② 분광 · 원소 · NMR 분석 핵심</text>
+
+    <rect x="414" y="50" width="334" height="44" rx="7" fill="#ffffff" stroke="#a78bfa"/>
+    <text x="424" y="67" font-size="10.5" font-weight="800" fill="#6d28d9">AAS (원자흡광) ↔ 대체법: ICP (유도결합플라즈마!)</text>
+    <text x="424" y="83" font-size="9.6" fill="#334155">중공음극램프·기저상태 원자 흡수(Pb·Cd) / ICP-MS=동위원소 분석</text>
+
+    <rect x="414" y="100" width="334" height="44" rx="7" fill="#ffffff" stroke="#60a5fa"/>
+    <text x="424" y="117" font-size="10.5" font-weight="800" fill="#1d4ed8">UV-Vis (200~800nm) &amp; 형광광도법</text>
+    <text x="424" y="133" font-size="9.6" fill="#334155">UV: 석영셀, 2배 희석→흡광도 1/2 A / 형광: 제논램프·4면 투명셀</text>
+
+    <rect x="414" y="150" width="334" height="40" rx="7" fill="#ffffff" stroke="#f59e0b"/>
+    <text x="424" y="167" font-size="10.5" font-weight="800" fill="#b45309">IR (적외부스펙트럼): 파수 cm⁻¹ (4000~400)</text>
+    <text x="424" y="182" font-size="9.6" fill="#334155">작용기·지문영역 확인 (KBr 정제법 · 액막법 · ATR법)</text>
+
+    <rect x="414" y="196" width="334" height="42" rx="7" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="424" y="213" font-size="10.5" font-weight="800" fill="#be123c">NMR (핵자기공명): 라디오파 · TMS(0 ppm)</text>
+    <text x="424" y="229" font-size="9.6" fill="#334155">파라미터 4종: 화학적이동·스핀결합정수·신호면적강도·완화시간</text>
+  </svg>`
+};

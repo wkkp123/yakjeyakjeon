@@ -169,6 +169,17 @@
       userState.memos[item.id] || ""
     ];
     if (Array.isArray(item.warnings)) parts.push(item.warnings.join(" "));
+    if (Array.isArray(item.keyPoints)) parts.push(item.keyPoints.join(" "));
+    if (Array.isArray(item.traps)) parts.push(item.traps.join(" "));
+    if (Array.isArray(item.tables)) {
+      item.tables.forEach((t) => {
+        parts.push(t.title || "", (t.headers || []).join(" "));
+        (t.rows || []).forEach((r) => parts.push(r.join(" ")));
+      });
+    }
+    if (Array.isArray(item.formulas)) {
+      item.formulas.forEach((f) => parts.push(`${f.name || ""} ${f.eq || ""} ${f.note || ""}`));
+    }
     if (Array.isArray(item.mnemonics)) {
       item.mnemonics.forEach((m) => parts.push(`${m.drug || ""} ${m.note || ""} ${m.tip || ""}`));
     }
@@ -407,11 +418,77 @@
           </table>
         </div>
       `;
+    } else if (Array.isArray(item.keyPoints) && item.keyPoints.length) {
+      const liHtml = item.keyPoints.map((pt) => {
+        const colonIdx = pt.indexOf(":");
+        let formatted = "";
+        if (colonIdx > 0 && colonIdx < 28) {
+          const lead = escapeHtml(pt.slice(0, colonIdx + 1));
+          const rest = escapeHtml(pt.slice(colonIdx + 1));
+          formatted = `<span class="kp-lead">${lead}</span>${rest}`;
+        } else {
+          formatted = escapeHtml(pt);
+        }
+        return `<li>${applySavedHighlightsToHtml(item.id, formatted)}</li>`;
+      }).join("");
+      mainContentHtml = `
+        <div class="keypoints-box">
+          <div class="summary-label">핵심 개념 정리</div>
+          <ul class="keypoints-list blind-summary">${liHtml}</ul>
+        </div>
+      `;
     } else if (item.summary) {
       mainContentHtml = `
         <div class="summary-box">
           <div class="summary-label">핵심 개념 정리</div>
           <div class="summary-text blind-summary">${applySavedHighlightsToHtml(item.id, escapeHtml(item.summary))}</div>
+        </div>
+      `;
+    }
+
+    // Structured Comparison Tables
+    let tablesHtml = "";
+    if (Array.isArray(item.tables) && item.tables.length) {
+      tablesHtml = item.tables.map((tbl) => `
+        <div class="card-table-wrap">
+          ${tbl.title ? `<div class="card-table-title">📊 ${escapeHtml(tbl.title)}</div>` : ""}
+          <table class="card-table">
+            <thead>
+              <tr>${(tbl.headers || []).map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
+            </thead>
+            <tbody class="blind-summary">
+              ${(tbl.rows || []).map((row) => `
+                <tr>${row.map((cell) => `<td>${applySavedHighlightsToHtml(item.id, escapeHtml(cell))}</td>`).join("")}</tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `).join("");
+    }
+
+    // Formulas & Calculations
+    let formulasHtml = "";
+    if (Array.isArray(item.formulas) && item.formulas.length) {
+      formulasHtml = `
+        <div class="formulas-box">
+          <div class="summary-label" style="color:#5b21b6;margin-bottom:0;">📐 핵심 공식 · 계산 패턴</div>
+          ${item.formulas.map((f) => `
+            <div class="formula-row">
+              <span class="formula-name">${escapeHtml(f.name || "")}</span>
+              <span class="formula-eq blind-answer">${escapeHtml(f.eq || "")}</span>
+              ${f.note ? `<span class="formula-note">${applySavedHighlightsToHtml(item.id, escapeHtml(f.note))}</span>` : ""}
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // Exam Traps / OX
+    let trapsHtml = "";
+    if (Array.isArray(item.traps) && item.traps.length) {
+      trapsHtml = `
+        <div class="traps-box">
+          ${item.traps.map((t) => `<div>🎯 ${applySavedHighlightsToHtml(item.id, escapeHtml(t))}</div>`).join("")}
         </div>
       `;
     }
@@ -497,6 +574,9 @@
         <div class="card-body">
           ${renderVisualBlock(item)}
           ${mainContentHtml}
+          ${tablesHtml}
+          ${formulasHtml}
+          ${trapsHtml}
           ${warnHtml}
           ${mnemHtml}
           ${questionsHtml}
@@ -555,6 +635,22 @@
     bodyParts.push(renderVisualBlock(item));
     if (item.summary) {
       bodyParts.push(`<div class="summary-box">${escapeHtml(item.summary)}</div>`);
+    }
+    if (Array.isArray(item.keyPoints) && item.keyPoints.length) {
+      bodyParts.push(`<div class="keypoints-box"><ul class="keypoints-list">${item.keyPoints.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}</ul></div>`);
+    }
+    if (Array.isArray(item.tables) && item.tables.length) {
+      item.tables.forEach((tbl) => {
+        bodyParts.push(`
+          <div class="card-table-wrap">
+            ${tbl.title ? `<div class="card-table-title">📊 ${escapeHtml(tbl.title)}</div>` : ""}
+            <table class="card-table">
+              <thead><tr>${(tbl.headers || []).map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
+              <tbody>${(tbl.rows || []).map((r) => `<tr>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+            </table>
+          </div>
+        `);
+      });
     }
     if (Array.isArray(item.matrix)) {
       item.matrix.forEach((r) => {

@@ -185,6 +185,72 @@ window.KP_PHARM_DATA.visual_atlas = [
     warnings: ["🔥 21·26국시 출제! 과립제(10·12·42호 / 5%·15%)와 산제(18·30·200호 / 5%·10% 세립) 숫자가 서로 섞여서 함정으로 출제됨!"],
     mnemonic: "과립 10·12·42 (5%남고 15%통과) / 산제 18·30·200 (5%남고 10%통과=세립)",
     links: { kp: ["kp-04", "kp-13"], pharm: ["pm-05"] }
+  },
+  {
+    id: "vis-17",
+    type: "visual",
+    category: "2. 제형 · 분산계 · 반고형 · 멸균 도감",
+    name: "연고 기제 4대 분류 & 크림제 (O/W 바니싱 vs W/O 콜드) 미세구조 도해",
+    svgId: "ointment_cream_bases",
+    summary: "연고기제 친유→친수 순서: 탄화수소(바셀린·파라핀·플라스티베이스) → 흡수기제(친수바셀린·라놀린) → 유제성(W/O 콜드크림 · O/W 바니싱크림/친수연고) → 수용성(PEG 마크로골: 탄닌·페놀·살리실산 배합금기!). O/W는 물에 씻기고 전기전도성 O, W/O는 물에 안 씻기고 보습↑.",
+    warnings: ["🔥 연고 기제 분류 + O/W vs W/O 감별(전기전도·색소·희석) + PEG 배합금기는 약제학·대한약전 최빈출!"],
+    mnemonic: "바니싱=O/W(수세O·전기O) / 콜드=W/O(보습↑·전기X) / PEG금기=탄·페·살·설·요",
+    links: { pharm: ["pm-11", "pm-12"], kp: ["kp-06"] }
+  },
+  {
+    id: "vis-18",
+    type: "visual",
+    category: "2. 제형 · 분산계 · 반고형 · 멸균 도감",
+    name: "현탁제 Stokes 침강속도 식 & 응집체(Flocculated) vs 해교체(Deflocculated) 도해",
+    svgId: "suspension_stokes_floc",
+    summary: "Stokes 식 v = d²(ρs - ρ0)g / 18η: 침강속도를 줄이려면 입자경(d)을 줄이거나(제곱 비례!), 점도(η)를 높이거나, 밀도차를 줄인다. 이상적 현탁제는 '조절된 응집체(Flocculated)'로, 침강용적(F=Vu/V0)이 크고 상등액이 맑으며 케이킹이 없어 흔들면 즉시 재분산됨!",
+    warnings: ["🔥 해교체(Deflocculated)는 천천히 가라앉지만 바닥에 딱딱한 케이킹(Caking)이 생겨 재분산 불가!"],
+    mnemonic: "응집(Floc)=빠르게 느슨히 가라앉고 재분산 O! / 해교(Defloc)=느리게 가라앉다 케이킹 X!",
+    links: { pharm: ["pm-15"] }
+  },
+  {
+    id: "vis-19",
+    type: "visual",
+    category: "2. 제형 · 분산계 · 반고형 · 멸균 도감",
+    name: "에어로솔제(2상·3상) & 흡입제 3종(MDI·DPI·네뷸라이저) 폐 침착 도해",
+    svgId: "aerosol_inhaler_structure",
+    summary: "에어로솔제는 내압성 밀봉용기(밸브·딥튜브·추진제) 사용. 액화가스(HFA)는 쓸수록 압력 일정, 압축가스(N₂·CO₂)는 압력 감소. 폐포·기관지 도달 최적 입자경은 1~5 μm (>10μm는 구인두 충돌, <0.5μm는 호기로 배출!).",
+    warnings: ["🔥 흡입제 3종: pMDI(추진제 O·동시조절 필요→스페이서) vs DPI(추진제 X·환자 흡기류) vs 네뷸라이저(소아·중증)!"],
+    mnemonic: "폐 도달 = 1~5μm! / MDI=추진제·스페이서 / DPI=분말·흡기류 / 에어로솔=밀봉용기",
+    links: { pharm: ["pm-16"], kp: ["kp-07"] }
+  },
+  {
+    id: "vis-20",
+    type: "visual",
+    category: "2. 제형 · 분산계 · 반고형 · 멸균 도감",
+    name: "좌제 직장 해부(초회통과 회피) & 카카오지(결정다형) vs PEG 기제 도해",
+    svgId: "suppository_bases",
+    summary: "직장 중·하부 정맥은 하대정맥 직행으로 간 초회통과 회피(상부 정맥은 간문맥 경유!). 카카오지는 30~36℃ 용융(붕해 30분), 안정형 β결정(과열 후 급냉 시 불안정 α형 생성 → 급냉 금지!), 냉장보관. PEG는 직장액에 용해(붕해 60분), 상온보관 가능.",
+    warnings: ["🔥 좌제 붕해시간: 유지성(카카오지) 30분 vs 수용성(PEG) 60분! 결정다형 = 카카오지!"],
+    mnemonic: "카카오지=30분·용융·β형·냉장 / PEG=60분·용해·상온·점막자극",
+    links: { pharm: ["pm-13"], kp: ["kp-07"] }
+  },
+  {
+    id: "vis-21",
+    type: "visual",
+    category: "2. 제형 · 분산계 · 반고형 · 멸균 도감",
+    name: "5대 멸균법(조건·지표균·대상) & 적혈구 삼투압(등장액 0.52℃) 도해",
+    svgId: "sterilization_isotonic",
+    summary: "고압증기(121℃ 20분, G. stearothermophilus), 건열(150~160℃·안연고 바셀린·유리, B. atrophaeus; 발열성 제거 250℃ 30분), 가스(EO, 열·습기 민감 플라스틱·분말생약), 여과(0.22μm, 열불안정 주사액, B. diminuta), 방사선(γ선, B. pumilus). 등장액 빙점강하 = 0.52℃ (0.9% NaCl, 5% 포도당, 1.9% 붕산).",
+    warnings: ["🔥 멸균법 지표균 짝짓기 + 등장액 계산(W=(0.52-a)/b, NaCl 당량법) 매년 단골 출제!"],
+    mnemonic: "증기=stearo / 건열·EO=atrophaeus / 여과=diminuta / 방사선=pumilus / 등장=0.52℃·0.9%NaCl",
+    links: { pharm: ["pm-17", "pm-18"], kp: ["kp-05", "kp-10"] }
+  },
+  {
+    id: "vis-22",
+    type: "visual",
+    category: "3. 생물약제학 · 약동학 · 기기분석 도감",
+    name: "1-구획 약동학 6대 공식 & 점적정주(Css) · KP 기기분석 총괄 도해",
+    svgId: "pk_formulas_1comp",
+    summary: "반감기 t1/2 = 0.693·Vd/CL, 분포용적 Vd = D/C0, 클리어런스 CL = ke·Vd = F·D/AUC, 부하용량 DL = Css·Vd/F (Vd 의존!), 유지용량 DM = Css·CL·τ/F (CL 의존!). 점적정주 항정상태(Css = k0/CL) 도달 시간은 오직 반감기(4~5 t1/2)에만 의존!",
+    warnings: ["🔥 신부전 환자는 CL이 줄어 유지용량(DM)을 감량하지만, 부하용량(DL)은 Vd 의존이라 그대로 투여!"],
+    mnemonic: "부하=Vd(초기채움) / 유지=CL(빠진만큼) / Css도달시간=오직 t1/2(5배)!",
+    links: { bio: ["bio-07", "bio-08", "bio-09"], integrated: ["int-06"] }
   }
 ];
 

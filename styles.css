@@ -667,6 +667,158 @@ html, body {
   margin-bottom: 4px;
 }
 
+/* Structured Key Points (replaces dense prose walls) */
+.keypoints-box {
+  background: #fafbf9;
+  border: 1px solid #e4e8e1;
+  border-radius: var(--radius-md);
+  padding: 11px 14px;
+}
+
+.keypoints-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.keypoints-list li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 13.4px;
+  line-height: 1.62;
+  color: #1f2937;
+}
+
+.keypoints-list li::before {
+  content: "•";
+  position: absolute;
+  left: 3px;
+  top: 0;
+  color: var(--vis-primary);
+  font-weight: 900;
+}
+
+.kp-lead {
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* Comparison Tables inside Cards */
+.card-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #d7e2ea;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+}
+
+.card-table-title {
+  padding: 7px 12px;
+  background: #f1f5f9;
+  border-bottom: 1px solid #d7e2ea;
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.card-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.6px;
+  line-height: 1.55;
+}
+
+.card-table th {
+  text-align: left;
+  padding: 7px 10px;
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 800;
+  border-bottom: 1px solid #d7e2ea;
+  border-right: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.card-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #eef2f6;
+  border-right: 1px solid #eef2f6;
+  vertical-align: top;
+  color: #1e293b;
+}
+
+.card-table th:last-child,
+.card-table td:last-child {
+  border-right: none;
+}
+
+.card-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.card-table tbody tr:nth-child(even) td {
+  background: #fcfdfe;
+}
+
+/* Formula & Calculation Boxes */
+.formulas-box {
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-radius: var(--radius-md);
+  padding: 10px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.formula-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.formula-name {
+  font-weight: 800;
+  color: #5b21b6;
+  background: #ede9fe;
+  padding: 1px 7px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.formula-eq {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 800;
+  color: #1e1b4b;
+  background: #ffffff;
+  border: 1px solid #c4b5fd;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+}
+
+.formula-note {
+  color: #4c1d95;
+  font-size: 12.5px;
+}
+
+/* Exam Trap / OX Box */
+.traps-box {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-radius: var(--radius-md);
+  padding: 9px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.8px;
+  color: #9f1239;
+  font-weight: 600;
+}
+
 /* Integrated 3-Axis Matrix Table */
 .matrix-table-wrap {
   overflow-x: auto;
