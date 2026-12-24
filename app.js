@@ -649,6 +649,71 @@
     `;
   }
 
+  function applySearchHighlights(rootEl, query) {
+    if (!rootEl) return;
+    rootEl.querySelectorAll("mark.search-hit").forEach((m) => {
+      const parent = m.parentNode;
+      if (!parent) return;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+
+    const q = (query || "").trim();
+    if (!q) return;
+
+    const tokens = Array.from(new Set(q.split(/\s+/).filter(Boolean)))
+      .sort((a, b) => b.length - a.length);
+    if (!tokens.length) return;
+
+    const escaped = tokens.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    const regex = new RegExp(`(${escaped.join("|")})`, "gi");
+
+    const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        if (p.closest("script, style, textarea, input, select, option, button, svg, mark.search-hit, .card-checks, .card-check-group, .memo-section, .memo-row")) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const textNodes = [];
+    let n;
+    while ((n = walker.nextNode())) textNodes.push(n);
+
+    for (const node of textNodes) {
+      const val = node.nodeValue;
+      regex.lastIndex = 0;
+      if (!regex.test(val)) continue;
+      regex.lastIndex = 0;
+
+      const frag = document.createDocumentFragment();
+      let lastIdx = 0;
+      let match;
+      while ((match = regex.exec(val)) !== null) {
+        if (match.index > lastIdx) {
+          frag.appendChild(document.createTextNode(val.slice(lastIdx, match.index)));
+        }
+        const mark = document.createElement("mark");
+        mark.className = "search-hit";
+        mark.textContent = match[0];
+        frag.appendChild(mark);
+        lastIdx = match.index + match[0].length;
+        if (match[0].length === 0) break;
+      }
+      if (lastIdx < val.length) {
+        frag.appendChild(document.createTextNode(val.slice(lastIdx)));
+      }
+      if (node.parentNode) {
+        node.parentNode.replaceChild(frag, node);
+      }
+    }
+  }
+
   function renderCards() {
     const items = getFilteredItems();
     const secMeta = SECTION_META[ui.section] || SECTION_META.visual_atlas;
@@ -674,6 +739,7 @@
     }
 
     dom.cardsContainer.innerHTML = items.map(renderCard).join("");
+    applySearchHighlights(dom.cardsContainer, ui.search);
   }
 
   function renderAll() {
@@ -1176,6 +1242,99 @@
     reader.readAsText(file);
   });
 
+  // ===== View & Scroll Persistence (separate key so userState is untouched) =====
+  const VIEW_STORAGE_KEY = "kp_pharm_master_note_view_v1";
+  let viewSaveTimer = null;
+
+  function saveViewState() {
+    try {
+      const contentEl = document.getElementById("contentArea");
+      const sidebarEl = document.querySelector(".sidebar, #sidebar");
+      const payload = {
+        section: ui.section,
+        category: ui.category,
+        checkFilter: ui.checkFilter,
+        hlOnly: ui.hlOnly,
+        search: ui.search,
+        sort: ui.sort,
+        gridTwo: ui.gridTwo,
+        expandAllQuestions: ui.expandAllQuestions,
+        contentScroll: contentEl ? contentEl.scrollTop : 0,
+        winScroll: window.scrollY || 0,
+        sidebarScroll: sidebarEl ? sidebarEl.scrollTop : 0
+      };
+      localStorage.setItem(VIEW_STORAGE_KEY, JSON.stringify(payload));
+    } catch (e) {}
+  }
+
+  function scheduleSaveViewState() {
+    clearTimeout(viewSaveTimer);
+    viewSaveTimer = setTimeout(saveViewState, 150);
+  }
+
+  function restoreViewState() {
+    try {
+      const raw = localStorage.getItem(VIEW_STORAGE_KEY);
+      if (!raw) return null;
+      const savedView = JSON.parse(raw);
+      if (savedView.section && SECTION_META[savedView.section]) ui.section = savedView.section;
+      if (typeof savedView.category === "string") ui.category = savedView.category;
+      if (typeof savedView.checkFilter === "string") ui.checkFilter = savedView.checkFilter;
+      if (typeof savedView.hlOnly === "boolean") ui.hlOnly = savedView.hlOnly;
+      if (typeof savedView.search === "string") ui.search = savedView.search;
+      if (typeof savedView.sort === "string") ui.sort = savedView.sort;
+      if (typeof savedView.gridTwo === "boolean") ui.gridTwo = savedView.gridTwo;
+      if (typeof savedView.expandAllQuestions === "boolean") ui.expandAllQuestions = savedView.expandAllQuestions;
+
+      if (dom.mainTabs) {
+        dom.mainTabs.querySelectorAll(".tab-btn").forEach((b) =>
+          b.classList.toggle("active", b.dataset.section === ui.section)
+        );
+      }
+      document.querySelectorAll(".chk-filter-btn").forEach((b) =>
+        b.classList.toggle("active", b.dataset.chk === ui.checkFilter)
+      );
+      if (dom.globalSearch) dom.globalSearch.value = ui.search || "";
+      if (dom.sortSelect) dom.sortSelect.value = ui.sort || "default";
+      if (dom.hlOnlyToggle) dom.hlOnlyToggle.checked = !!ui.hlOnly;
+      return savedView;
+    } catch (e) {
+      return null;
+    }
+  }
+
   // Initial Render
+  const restoredView = restoreViewState();
   renderAll();
+
+  if (restoredView) {
+    const applySavedScroll = () => {
+      const contentEl = document.getElementById("contentArea");
+      const sidebarEl = document.querySelector(".sidebar, #sidebar");
+      if (contentEl && typeof restoredView.contentScroll === "number") {
+        contentEl.scrollTop = restoredView.contentScroll;
+      }
+      if (sidebarEl && typeof restoredView.sidebarScroll === "number") {
+        sidebarEl.scrollTop = restoredView.sidebarScroll;
+      }
+      if (typeof restoredView.winScroll === "number" && restoredView.winScroll > 0) {
+        window.scrollTo(0, restoredView.winScroll);
+      }
+    };
+    requestAnimationFrame(() => {
+      applySavedScroll();
+      setTimeout(applySavedScroll, 100);
+    });
+  }
+
+  const contentAreaForPersist = document.getElementById("contentArea");
+  if (contentAreaForPersist) contentAreaForPersist.addEventListener("scroll", scheduleSaveViewState, { passive: true });
+  const sidebarForPersist = document.querySelector(".sidebar, #sidebar");
+  if (sidebarForPersist) sidebarForPersist.addEventListener("scroll", scheduleSaveViewState, { passive: true });
+  window.addEventListener("scroll", scheduleSaveViewState, { passive: true });
+  document.addEventListener("click", scheduleSaveViewState, { passive: true });
+  document.addEventListener("input", scheduleSaveViewState, { passive: true });
+  document.addEventListener("change", scheduleSaveViewState, { passive: true });
+  window.addEventListener("beforeunload", saveViewState);
+  window.addEventListener("pagehide", saveViewState);
 })();
