@@ -193,30 +193,86 @@
     return item._searchText;
   }
 
-  function applySavedHighlightsToHtml(itemId, html) {
+  function applySavedHighlightsToHtml(itemId, html, zone) {
     const list = userState.highlights[itemId];
     if (!Array.isArray(list) || list.length === 0) return html;
-    // Apply text highlights carefully without breaking HTML tags
-    let out = html;
-    list.forEach((hl) => {
-      if (!hl || !hl.text || hl.text.length < 2) return;
-      const escaped = hl.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      // Split by HTML tags so we only replace inside text nodes
-      const chunks = out.split(/(<[^>]+>)/g);
-      let replaced = false;
-      for (let i = 0; i < chunks.length; i++) {
-        if (chunks[i].startsWith("<")) continue;
-        if (!replaced && new RegExp(escaped).test(chunks[i])) {
-          chunks[i] = chunks[i].replace(
-            new RegExp(escaped),
-            `<mark class="user-hl hl-${hl.color}" data-hl-text="${escapeHtml(hl.text)}" title="클릭하면 형광펜 삭제">$&</mark>`
-          );
-          replaced = true;
-        }
+
+    const zoneHighlights = list
+      .filter((hl) => hl && hl.zone === zone && typeof hl.start === "number" && typeof hl.end === "number" && hl.end > hl.start)
+      .sort((a, b) => a.start - b.start);
+
+    const legacyHighlights = list.filter((hl) => hl && !hl.zone && hl.text && hl.text.length >= 2);
+
+    if (zoneHighlights.length === 0 && legacyHighlights.length === 0) return html;
+
+    const tmp = document.createElement("div");
+    tmp.innerHTML = html;
+
+    // 1. Apply exact offset-based highlights for this specific zone (reverse order keeps offsets valid)
+    for (let hIdx = zoneHighlights.length - 1; hIdx >= 0; hIdx--) {
+      const hl = zoneHighlights[hIdx];
+      const walker = document.createTreeWalker(tmp, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      let n;
+      while ((n = walker.nextNode())) textNodes.push(n);
+
+      let pos = 0;
+      for (let i = 0; i < textNodes.length; i++) {
+        const node = textNodes[i];
+        const len = node.nodeValue.length;
+        const nodeStart = pos;
+        const nodeEnd = pos + len;
+        pos = nodeEnd;
+
+        if (nodeEnd <= hl.start || nodeStart >= hl.end) continue;
+        if (node.parentElement && node.parentElement.closest("mark.user-hl")) continue;
+
+        const sliceStart = Math.max(0, hl.start - nodeStart);
+        const sliceEnd = Math.min(len, hl.end - nodeStart);
+        if (sliceEnd <= sliceStart) continue;
+
+        const before = node.nodeValue.slice(0, sliceStart);
+        const mid = node.nodeValue.slice(sliceStart, sliceEnd);
+        const after = node.nodeValue.slice(sliceEnd);
+
+        const frag = document.createDocumentFragment();
+        if (before) frag.appendChild(document.createTextNode(before));
+        const mark = document.createElement("mark");
+        mark.className = `user-hl hl-${hl.color}`;
+        if (hl.id) mark.dataset.hlId = hl.id;
+        mark.dataset.hlText = hl.text || mid;
+        mark.title = "클릭하면 형광펜 삭제";
+        mark.textContent = mid;
+        frag.appendChild(mark);
+        if (after) frag.appendChild(document.createTextNode(after));
+
+        node.parentNode.replaceChild(frag, node);
       }
-      out = chunks.join("");
-    });
-    return out;
+    }
+
+    // 2. Legacy fallback for old highlights saved without zone/offset
+    if (legacyHighlights.length > 0) {
+      let out = tmp.innerHTML;
+      legacyHighlights.forEach((hl) => {
+        const escaped = hl.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const chunks = out.split(/(<[^>]+>)/g);
+        let replaced = false;
+        for (let i = 0; i < chunks.length; i++) {
+          if (chunks[i].startsWith("<")) continue;
+          if (!replaced && new RegExp(escaped).test(chunks[i])) {
+            chunks[i] = chunks[i].replace(
+              new RegExp(escaped),
+              `<mark class="user-hl hl-${hl.color}" data-hl-text="${escapeHtml(hl.text)}" title="클릭하면 형광펜 삭제">$&</mark>`
+            );
+            replaced = true;
+          }
+        }
+        out = chunks.join("");
+      });
+      return out;
+    }
+
+    return tmp.innerHTML;
   }
 
   function updateCountsAndLabels() {
@@ -397,11 +453,11 @@
     // Summary or Integrated 3-Axis Matrix
     let mainContentHtml = "";
     if (Array.isArray(item.matrix) && item.matrix.length > 0) {
-      const rows = item.matrix.map((row) => `
+      const rows = item.matrix.map((row, rIdx) => `
         <tr>
-          <td class="blind-summary">${applySavedHighlightsToHtml(item.id, escapeHtml(row.kp || ""))}</td>
-          <td class="blind-summary">${applySavedHighlightsToHtml(item.id, escapeHtml(row.pharm || ""))}</td>
-          <td class="blind-summary">${applySavedHighlightsToHtml(item.id, escapeHtml(row.bio || ""))}</td>
+          <td class="blind-summary" data-hl-zone="mat-${rIdx}-kp">${applySavedHighlightsToHtml(item.id, escapeHtml(row.kp || ""), `mat-${rIdx}-kp`)}</td>
+          <td class="blind-summary" data-hl-zone="mat-${rIdx}-pharm">${applySavedHighlightsToHtml(item.id, escapeHtml(row.pharm || ""), `mat-${rIdx}-pharm`)}</td>
+          <td class="blind-summary" data-hl-zone="mat-${rIdx}-bio">${applySavedHighlightsToHtml(item.id, escapeHtml(row.bio || ""), `mat-${rIdx}-bio`)}</td>
         </tr>
       `).join("");
       mainContentHtml = `
@@ -419,7 +475,7 @@
         </div>
       `;
     } else if (Array.isArray(item.keyPoints) && item.keyPoints.length) {
-      const liHtml = item.keyPoints.map((pt) => {
+      const liHtml = item.keyPoints.map((pt, pIdx) => {
         const colonIdx = pt.indexOf(":");
         let formatted = "";
         if (colonIdx > 0 && colonIdx < 28) {
@@ -429,7 +485,8 @@
         } else {
           formatted = escapeHtml(pt);
         }
-        return `<li>${applySavedHighlightsToHtml(item.id, formatted)}</li>`;
+        const z = `kp-${pIdx}`;
+        return `<li data-hl-zone="${z}">${applySavedHighlightsToHtml(item.id, formatted, z)}</li>`;
       }).join("");
       mainContentHtml = `
         <div class="keypoints-box">
@@ -441,7 +498,7 @@
       mainContentHtml = `
         <div class="summary-box">
           <div class="summary-label">핵심 개념 정리</div>
-          <div class="summary-text blind-summary">${applySavedHighlightsToHtml(item.id, escapeHtml(item.summary))}</div>
+          <div class="summary-text blind-summary" data-hl-zone="summary">${applySavedHighlightsToHtml(item.id, escapeHtml(item.summary), "summary")}</div>
         </div>
       `;
     }
@@ -449,7 +506,7 @@
     // Structured Comparison Tables
     let tablesHtml = "";
     if (Array.isArray(item.tables) && item.tables.length) {
-      tablesHtml = item.tables.map((tbl) => `
+      tablesHtml = item.tables.map((tbl, tIdx) => `
         <div class="card-table-wrap">
           ${tbl.title ? `<div class="card-table-title">📊 ${escapeHtml(tbl.title)}</div>` : ""}
           <table class="card-table">
@@ -457,8 +514,11 @@
               <tr>${(tbl.headers || []).map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
             </thead>
             <tbody class="blind-summary">
-              ${(tbl.rows || []).map((row) => `
-                <tr>${row.map((cell) => `<td>${applySavedHighlightsToHtml(item.id, escapeHtml(cell))}</td>`).join("")}</tr>
+              ${(tbl.rows || []).map((row, rIdx) => `
+                <tr>${row.map((cell, cIdx) => {
+                  const z = `tbl-${tIdx}-${rIdx}-${cIdx}`;
+                  return `<td data-hl-zone="${z}">${applySavedHighlightsToHtml(item.id, escapeHtml(cell), z)}</td>`;
+                }).join("")}</tr>
               `).join("")}
             </tbody>
           </table>
@@ -472,11 +532,11 @@
       formulasHtml = `
         <div class="formulas-box">
           <div class="summary-label" style="color:#5b21b6;margin-bottom:0;">📐 핵심 공식 · 계산 패턴</div>
-          ${item.formulas.map((f) => `
+          ${item.formulas.map((f, fIdx) => `
             <div class="formula-row">
               <span class="formula-name">${escapeHtml(f.name || "")}</span>
               <span class="formula-eq blind-answer">${escapeHtml(f.eq || "")}</span>
-              ${f.note ? `<span class="formula-note">${applySavedHighlightsToHtml(item.id, escapeHtml(f.note))}</span>` : ""}
+              ${f.note ? `<span class="formula-note" data-hl-zone="fm-${fIdx}">${applySavedHighlightsToHtml(item.id, escapeHtml(f.note), `fm-${fIdx}`)}</span>` : ""}
             </div>
           `).join("")}
         </div>
@@ -488,7 +548,7 @@
     if (Array.isArray(item.traps) && item.traps.length) {
       trapsHtml = `
         <div class="traps-box">
-          ${item.traps.map((t) => `<div>🎯 ${applySavedHighlightsToHtml(item.id, escapeHtml(t))}</div>`).join("")}
+          ${item.traps.map((t, tIdx) => `<div>🎯 <span data-hl-zone="trap-${tIdx}">${applySavedHighlightsToHtml(item.id, escapeHtml(t), `trap-${tIdx}`)}</span></div>`).join("")}
         </div>
       `;
     }
@@ -498,7 +558,7 @@
     if (Array.isArray(item.warnings) && item.warnings.length) {
       warnHtml = `
         <div class="warning-box">
-          ${item.warnings.map((w) => `<div>${applySavedHighlightsToHtml(item.id, escapeHtml(w))}</div>`).join("")}
+          ${item.warnings.map((w, wIdx) => `<div data-hl-zone="warn-${wIdx}">${applySavedHighlightsToHtml(item.id, escapeHtml(w), `warn-${wIdx}`)}</div>`).join("")}
         </div>
       `;
     }
@@ -510,18 +570,18 @@
         <div class="mnemonic-box">
           <div class="mnemonic-item">
             <span class="mnemonic-key">⚡ 한줄 암기</span>
-            <span class="mnemonic-tip blind-answer">${applySavedHighlightsToHtml(item.id, escapeHtml(item.mnemonic))}</span>
+            <span class="mnemonic-tip blind-answer" data-hl-zone="mnem-single">${applySavedHighlightsToHtml(item.id, escapeHtml(item.mnemonic), "mnem-single")}</span>
           </div>
         </div>
       `;
     } else if (Array.isArray(item.mnemonics) && item.mnemonics.length) {
       mnemHtml = `
         <div class="mnemonic-box">
-          ${item.mnemonics.map((m) => `
+          ${item.mnemonics.map((m, mIdx) => `
             <div class="mnemonic-item">
               <span class="mnemonic-key">⚡ ${escapeHtml(m.drug || "암기팁")}</span>
-              <span>${applySavedHighlightsToHtml(item.id, escapeHtml(m.note || ""))}</span>
-              ${m.tip ? `<span class="mnemonic-tip blind-answer">👉 ${escapeHtml(m.tip)}</span>` : ""}
+              <span data-hl-zone="mnem-${mIdx}">${applySavedHighlightsToHtml(item.id, escapeHtml(m.note || ""), `mnem-${mIdx}`)}</span>
+              ${m.tip ? `<span class="mnemonic-tip blind-answer">👉 <span data-hl-zone="mnem-tip-${mIdx}">${applySavedHighlightsToHtml(item.id, escapeHtml(m.tip), `mnem-tip-${mIdx}`)}</span></span>` : ""}
             </div>
           `).join("")}
         </div>
@@ -540,9 +600,9 @@
             <span class="q-arrow">${arrow}</span>
           </button>
           <div class="questions-list" id="qlist-${escapeHtml(item.id)}" ${openAttr}>
-            ${item.questions.map((q) => `
+            ${item.questions.map((q, qIdx) => `
               <div class="q-item">
-                <div class="q-stem">${applySavedHighlightsToHtml(item.id, q.q || "")}</div>
+                <div class="q-stem" data-hl-zone="q-${qIdx}">${applySavedHighlightsToHtml(item.id, q.q || "", `q-${qIdx}`)}</div>
                 <div class="q-answer blind-answer">정답: ${escapeHtml(q.a || "")}</div>
               </div>
             `).join("")}
@@ -713,25 +773,53 @@
 
   function handleTextSelection() {
     const sel = window.getSelection();
-    if (!sel || sel.isCollapsed) {
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
       hideHlToolbar();
       return;
     }
-    const text = sel.toString().trim();
+    const range = sel.getRangeAt(0);
+    const rawText = range.toString();
+    const text = rawText.trim();
     if (text.length < 2 || text.length > 260) {
       hideHlToolbar();
       return;
     }
-    const anchorNode = sel.anchorNode;
-    const el = anchorNode && anchorNode.nodeType === 3 ? anchorNode.parentElement : anchorNode;
-    const card = el && el.closest ? el.closest(".concept-card") : null;
-    if (!card || el.closest("input, textarea, button")) {
+    const startEl = range.startContainer.nodeType === 3 ? range.startContainer.parentElement : range.startContainer;
+    const endEl = range.endContainer.nodeType === 3 ? range.endContainer.parentElement : range.endContainer;
+    const card = startEl && startEl.closest ? startEl.closest(".concept-card") : null;
+    if (!card || startEl.closest("input, textarea, button")) {
       hideHlToolbar();
       return;
     }
 
-    const rect = sel.getRangeAt(0).getBoundingClientRect();
-    pendingSelection = { itemId: card.dataset.id, text };
+    const startZone = startEl.closest("[data-hl-zone]");
+    const endZone = endEl && endEl.closest ? endEl.closest("[data-hl-zone]") : null;
+    if (!startZone || startZone !== endZone) {
+      hideHlToolbar();
+      return;
+    }
+
+    // Compute exact character offsets within startZone.textContent
+    const preRange = document.createRange();
+    preRange.selectNodeContents(startZone);
+    preRange.setEnd(range.startContainer, range.startOffset);
+    const leadingSpaces = rawText.length - rawText.trimStart().length;
+    const trailingSpaces = rawText.length - rawText.trimEnd().length;
+    const start = preRange.toString().length + leadingSpaces;
+    const end = start + rawText.length - leadingSpaces - trailingSpaces;
+    if (end <= start) {
+      hideHlToolbar();
+      return;
+    }
+
+    const rect = range.getBoundingClientRect();
+    pendingSelection = {
+      itemId: card.dataset.id,
+      zone: startZone.dataset.hlZone,
+      start,
+      end,
+      text
+    };
     dom.hlToolbar.style.left = `${Math.max(12, Math.min(window.innerWidth - 240, rect.left + rect.width / 2 - 110))}px`;
     dom.hlToolbar.style.top = `${Math.max(10, rect.top - 44)}px`;
     dom.hlToolbar.hidden = false;
@@ -739,13 +827,17 @@
 
   function applyHighlight(color) {
     if (!pendingSelection) return;
-    const { itemId, text } = pendingSelection;
+    const { itemId, zone, start, end, text } = pendingSelection;
     if (!Array.isArray(userState.highlights[itemId])) {
       userState.highlights[itemId] = [];
     }
-    // Remove duplicate entry for same text
-    userState.highlights[itemId] = userState.highlights[itemId].filter((h) => h.text !== text);
-    userState.highlights[itemId].push({ text, color });
+    // Replace only overlapping highlights within the exact same zone
+    userState.highlights[itemId] = userState.highlights[itemId].filter((h) => {
+      if (h.zone !== zone) return true;
+      return h.end <= start || h.start >= end;
+    });
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    userState.highlights[itemId].push({ id, zone, start, end, text, color });
     saveState();
     window.getSelection().removeAllRanges();
     hideHlToolbar();
@@ -755,11 +847,15 @@
 
   function eraseSelectedHighlight() {
     if (!pendingSelection) return;
-    const { itemId, text } = pendingSelection;
+    const { itemId, zone, start, end, text } = pendingSelection;
     if (Array.isArray(userState.highlights[itemId])) {
-      userState.highlights[itemId] = userState.highlights[itemId].filter(
-        (h) => !text.includes(h.text) && !h.text.includes(text)
-      );
+      userState.highlights[itemId] = userState.highlights[itemId].filter((h) => {
+        if (h.zone) {
+          if (h.zone !== zone) return true;
+          return h.end <= start || h.start >= end;
+        }
+        return !text.includes(h.text) && !h.text.includes(text);
+      });
       if (userState.highlights[itemId].length === 0) delete userState.highlights[itemId];
       saveState();
       renderAll();
@@ -909,9 +1005,12 @@
       const card = mark.closest(".concept-card");
       if (card) {
         const id = card.dataset.id;
+        const hlId = mark.dataset.hlId;
         const hlText = mark.dataset.hlText;
         if (Array.isArray(userState.highlights[id])) {
-          userState.highlights[id] = userState.highlights[id].filter((h) => h.text !== hlText);
+          userState.highlights[id] = userState.highlights[id].filter((h) =>
+            hlId ? h.id !== hlId : h.text !== hlText
+          );
           if (userState.highlights[id].length === 0) delete userState.highlights[id];
           saveState();
           renderAll();
