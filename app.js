@@ -11,6 +11,7 @@
     pharmaceutics:{ title: "💊 약제학 개념관", short: "약제학", accent: "pharm", pill: "pill-pharm" },
     biopharm:     { title: "🧬 생물약제학·약동학", short: "생물약제", accent: "bio", pill: "pill-bio" },
     kp:           { title: "📘 대한약전(KP 12)", short: "대한약전", accent: "kp", pill: "pill-kp" },
+    dosage_guide: { title: "🧭 제형 완벽 비교", short: "제형비교", accent: "dosage", pill: "pill-dosage" },
     checked:      { title: "🔖 체크 1·2·3 모아보기", short: "체크", accent: "visual", pill: "pill-visual" },
     highlighted:  { title: "🖍️ 형광펜 모아보기", short: "형광펜", accent: "visual", pill: "pill-visual" }
   };
@@ -20,7 +21,8 @@
     integrated: "integrated",
     pharm: "pharmaceutics",
     bio: "biopharm",
-    kp: "kp"
+    kp: "kp",
+    dosage: "dosage_guide"
   };
 
   const DATA = window.KP_PHARM_DATA || {};
@@ -30,7 +32,7 @@
   const ALL_ITEMS = [];
   const ITEM_BY_ID = new Map();
 
-  ["visual_atlas", "integrated", "pharmaceutics", "biopharm", "kp"].forEach((secKey) => {
+  ["visual_atlas", "integrated", "pharmaceutics", "biopharm", "kp", "dosage_guide"].forEach((secKey) => {
     const arr = Array.isArray(DATA[secKey]) ? DATA[secKey] : [];
     arr.forEach((item, idx) => {
       const enriched = Object.assign({}, item, {
@@ -285,7 +287,7 @@
     });
 
     // Tab counts
-    ["visual_atlas", "integrated", "pharmaceutics", "biopharm", "kp"].forEach((sec) => {
+    ["visual_atlas", "integrated", "pharmaceutics", "biopharm", "kp", "dosage_guide"].forEach((sec) => {
       const el = document.getElementById(`count-${sec}`);
       if (el) el.textContent = (DATA[sec] || []).length;
     });

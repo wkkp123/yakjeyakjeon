@@ -1490,3 +1490,154 @@ window.SVG_DIAGRAMS.kp_solid_sterile_qc = {
     <text x="542" y="232" font-size="9.8" font-weight="800" fill="#b45309">• 검체 1g당 질량 차 ≤ 0.50 mg!</text>
   </svg>`
 };
+
+
+// === 2 Additional Visual Diagrams for Dosage Guide Tab (v2.2) ===
+
+window.SVG_DIAGRAMS.dosage_liquids_extracts = {
+  title: "액제 5대장 (용매×감미 매트릭스) & 생약 침출제제 3총사 농축 스펙트럼",
+  caption: "물(방향수·시럽) vs 에탄올(주정·엘릭서·틴크)! 생약 농축도: 틴크(10~20%, 가장 묽음) → 유동엑스(1g=1mL) → 연조엑스(수분~30%) → 건조엑스(수분≤5%)!",
+  svg: `<svg viewBox="0 0 780 285" xmlns="http://www.w3.org/2000/svg" class="edu-svg">
+    <rect width="780" height="285" rx="12" fill="#fafbfc" stroke="#e2e8f0"/>
+    <!-- Left: Solvent x Sweetness Matrix -->
+    <rect x="16" y="16" width="444" height="252" rx="10" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.6"/>
+    <text x="238" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0369a1">① 액제 5대장 + 리모나데 (용매 × 감미 3초 구별법)</text>
+
+    <!-- Water column -->
+    <rect x="28" y="50" width="204" height="206" rx="8" fill="#ffffff" stroke="#38bdf8"/>
+    <text x="130" y="69" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0284c7">💧 용매 = 물 (술 X)</text>
+    <rect x="38" y="78" width="184" height="52" rx="6" fill="#e0f2fe"/>
+    <text x="46" y="95" font-size="10.5" font-weight="800" fill="#0369a1">방향수제 (감미 X)</text>
+    <text x="46" y="110" font-size="9.5" fill="#1e293b">정유·휘발물질 + 물 포화</text>
+    <text x="46" y="123" font-size="9.2" fill="#475569">주정제의 물 버전! 교미·교취</text>
+
+    <rect x="38" y="136" width="184" height="52" rx="6" fill="#fef3c7"/>
+    <text x="46" y="153" font-size="10.5" font-weight="800" fill="#b45309">시럽제 (감미 매우↑)</text>
+    <text x="46" y="168" font-size="9.5" fill="#1e293b">물 + 백당(85g/100mL 등)</text>
+    <text x="46" y="181" font-size="9.2" fill="#475569">찐득하고 달콤 (내복용)</text>
+
+    <rect x="38" y="194" width="184" height="52" rx="6" fill="#fef9c3"/>
+    <text x="46" y="211" font-size="10.5" font-weight="800" fill="#a16207">리모나데제 (산미 + 감미)</text>
+    <text x="46" y="226" font-size="9.5" fill="#1e293b">시트르산/염산 + 감미 내복</text>
+    <text x="46" y="239" font-size="9.2" fill="#475569">새콤달콤 · 변질 쉬움</text>
+
+    <!-- Ethanol column -->
+    <rect x="244" y="50" width="204" height="206" rx="8" fill="#ffffff" stroke="#a78bfa"/>
+    <text x="346" y="69" text-anchor="middle" font-size="11.2" font-weight="800" fill="#6d28d9">🍶 용매 = 에탄올 (술 O)</text>
+    <rect x="254" y="78" width="184" height="52" rx="6" fill="#f5f3ff"/>
+    <text x="262" y="95" font-size="10.5" font-weight="800" fill="#5b21b6">주정제 (감미 X)</text>
+    <text x="262" y="110" font-size="9.5" fill="#1e293b">휘발성 약물(정유) + 에탄올</text>
+    <text x="262" y="123" font-size="9.2" fill="#475569">그냥 술에 휘발성 약 녹임</text>
+
+    <rect x="254" y="136" width="184" height="52" rx="6" fill="#fce7f3"/>
+    <text x="262" y="153" font-size="10.5" font-weight="800" fill="#be185d">엘릭서제 (감미+방향 O!)</text>
+    <text x="262" y="168" font-size="9.5" fill="#1e293b">에탄올 + 물 + 감미 + 방향</text>
+    <text x="262" y="181" font-size="9.2" fill="#475569">달콤한 칵테일 내복약!</text>
+
+    <rect x="254" y="194" width="184" height="52" rx="6" fill="#dcfce7"/>
+    <text x="262" y="211" font-size="10.5" font-weight="800" fill="#15803d">틴크제 (감미 X · 생약!)</text>
+    <text x="262" y="226" font-size="9.5" fill="#1e293b">생약 침출 + 에탄올 (10~20%)</text>
+    <text x="262" y="239" font-size="9.2" fill="#475569">생약 우려낸 담금주!</text>
+
+    <!-- Right: Herbal Extract Concentration Ladder -->
+    <rect x="474" y="16" width="290" height="252" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
+    <text x="619" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">② 생약 침출 3총사 농축도 (묽음→진함)</text>
+
+    <rect x="488" y="52" width="262" height="46" rx="7" fill="#d1fae5" stroke="#10b981"/>
+    <text x="498" y="70" font-size="11" font-weight="800" fill="#065f46">1. 틴크제 (가장 묽음!)</text>
+    <text x="498" y="87" font-size="9.8" fill="#1e293b">생약 10~20% (1:5 ~ 1:10) · 에탄올 침출</text>
+
+    <polygon points="619,107 613,99 625,99" fill="#059669"/>
+    <rect x="488" y="110" width="262" height="46" rx="7" fill="#a7f3d0" stroke="#059669"/>
+    <text x="498" y="128" font-size="11" font-weight="800" fill="#065f46">2. 유동엑스제 (★1:1 비율!)</text>
+    <text x="498" y="145" font-size="9.8" font-weight="700" fill="#0f172a">생약 1 g = 액체 1 mL! (중금속 5법)</text>
+
+    <polygon points="619,165 613,157 625,157" fill="#059669"/>
+    <rect x="488" y="168" width="262" height="42" rx="7" fill="#fde68a" stroke="#d97706"/>
+    <text x="498" y="185" font-size="10.8" font-weight="800" fill="#92400e">3-A. 연조엑스제 (물엿·꿀 상태)</text>
+    <text x="498" y="201" font-size="9.8" fill="#1e293b">수분 약 30% 내외 · 찐득한 농축액</text>
+
+    <polygon points="619,219 613,211 625,211" fill="#d97706"/>
+    <rect x="488" y="222" width="262" height="36" rx="7" fill="#fed7aa" stroke="#ea580c"/>
+    <text x="498" y="238" font-size="10.8" font-weight="800" fill="#9a3412">3-B. 건조엑스제 (가장 진함!)</text>
+    <text x="498" y="252" font-size="9.6" fill="#1e293b">수분 약 5% 이하 · 분말/과립 상태</text>
+  </svg>`
+};
+
+window.SVG_DIAGRAMS.external_forms_compare = {
+  title: "외용 액제 (로션 vs 리니멘트) & 피부 · 반고형 8대 제형 한눈에 비교",
+  caption: "로션 = 문지르지 않고 톡톡(진정·보호) / 리니멘트 = 문질러 마찰(혈액순환·상처금지)! 파프(카타플라스마)=물 함유 습포 vs 파스(플라스터)=물 없음!",
+  svg: `<svg viewBox="0 0 780 265" xmlns="http://www.w3.org/2000/svg" class="edu-svg">
+    <rect width="780" height="265" rx="12" fill="#fafbfc" stroke="#e2e8f0"/>
+    <!-- Left: Lotion vs Liniment -->
+    <rect x="16" y="16" width="266" height="233" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+    <text x="149" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">① 외용 액제 2대장 (도포 방식!)</text>
+
+    <rect x="28" y="50" width="242" height="88" rx="8" fill="#ffffff" stroke="#38bdf8"/>
+    <text x="38" y="69" font-size="11.2" font-weight="800" fill="#0284c7">로션제 (Lotions)</text>
+    <text x="38" y="86" font-size="10" font-weight="800" fill="#0f766e">★ 문지르지 않고 바르거나 톡톡!</text>
+    <text x="38" y="102" font-size="9.6" fill="#334155">• 수성액 중 용해·유화·분산</text>
+    <text x="38" y="117" font-size="9.6" fill="#334155">• 진정·수렴·보호 / 쓸 때 흔들어 사용</text>
+
+    <rect x="28" y="148" width="242" height="90" rx="8" fill="#fff1f2" stroke="#f43f5e"/>
+    <text x="38" y="167" font-size="11.2" font-weight="800" fill="#be123c">리니멘트제 (Liniments)</text>
+    <text x="38" y="184" font-size="10" font-weight="800" fill="#dc2626">★ 피부에 문질러서(마찰) 도포!</text>
+    <text x="38" y="200" font-size="9.6" fill="#334155">• 유성 또는 에탄올성 액제/반고형</text>
+    <text x="38" y="215" font-size="9.6" fill="#334155">• 혈액순환 촉진·진통</text>
+    <text x="38" y="230" font-size="9.5" font-weight="700" fill="#9f1239">⚠️ 자극성 → 상처 부위 절대 금지!</text>
+
+    <!-- Right: 8 Skin/Semisolid Forms -->
+    <rect x="296" y="16" width="468" height="233" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.6"/>
+    <text x="530" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">② 피부 · 반고형 8대 제형 핵심 키워드 맵</text>
+
+    <!-- Row 1: Semisolid 4 -->
+    <rect x="308" y="50" width="106" height="86" rx="7" fill="#ffffff" stroke="#99f6e4"/>
+    <text x="361" y="68" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0f766e">연고제</text>
+    <text x="315" y="84" font-size="9.2" fill="#334155">바셀린·PEG 기제</text>
+    <text x="315" y="98" font-size="9.2" fill="#334155">용해 또는 분산</text>
+    <text x="315" y="114" font-size="9.2" font-weight="700" fill="#0369a1">밀폐·보습 우수</text>
+
+    <rect x="421" y="50" width="106" height="86" rx="7" fill="#ffffff" stroke="#99f6e4"/>
+    <text x="474" y="68" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0f766e">크림제</text>
+    <text x="428" y="84" font-size="9.2" fill="#334155">O/W · W/O 유화</text>
+    <text x="428" y="98" font-size="9.2" fill="#334155">연고보다 묽고</text>
+    <text x="428" y="114" font-size="9.2" font-weight="700" fill="#0369a1">발림성 좋음</text>
+
+    <rect x="534" y="50" width="106" height="86" rx="7" fill="#ffffff" stroke="#99f6e4"/>
+    <text x="587" y="68" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0f766e">겔제</text>
+    <text x="541" y="84" font-size="9.2" fill="#334155">겔화제 점성</text>
+    <text x="541" y="98" font-size="9.2" fill="#334155">투명·반투명</text>
+    <text x="541" y="114" font-size="9.2" font-weight="700" fill="#0369a1">물·에탄올 산뜻</text>
+
+    <rect x="647" y="50" width="106" height="86" rx="7" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="700" y="68" text-anchor="middle" font-size="10.8" font-weight="800" fill="#b45309">페이스트제</text>
+    <text x="654" y="84" font-size="9.2" font-weight="700" fill="#dc2626">분말 ≥20%!</text>
+    <text x="654" y="98" font-size="9.2" fill="#334155">뻑뻑한 연고</text>
+    <text x="654" y="114" font-size="9.2" fill="#334155">보호·수렴·흡착</text>
+
+    <!-- Row 2: Patch + Dusting 4 -->
+    <rect x="308" y="148" width="106" height="88" rx="7" fill="#e0f2fe" stroke="#38bdf8"/>
+    <text x="361" y="166" text-anchor="middle" font-size="10.4" font-weight="800" fill="#0369a1">카타플라스마</text>
+    <text x="315" y="182" font-size="9.2" font-weight="700" fill="#0284c7">★물 함유 습포!</text>
+    <text x="315" y="196" font-size="9.2" fill="#334155">(파프제)</text>
+    <text x="315" y="212" font-size="9.2" fill="#334155">냉/온감 · 점착</text>
+
+    <rect x="421" y="148" width="106" height="88" rx="7" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="474" y="166" text-anchor="middle" font-size="10.4" font-weight="800" fill="#b45309">플라스터(첩부)</text>
+    <text x="428" y="182" font-size="9.2" font-weight="700" fill="#92400e">★물 없음!</text>
+    <text x="428" y="196" font-size="9.2" fill="#334155">천·필름 도포</text>
+    <text x="428" y="212" font-size="9.2" fill="#334155">(테이프 파스)</text>
+
+    <rect x="534" y="148" width="106" height="88" rx="7" fill="#ede9fe" stroke="#8b5cf6"/>
+    <text x="587" y="166" text-anchor="middle" font-size="10.4" font-weight="800" fill="#6d28d9">경피흡수제</text>
+    <text x="541" y="182" font-size="9.2" font-weight="800" fill="#5b21b6">★전신순환!</text>
+    <text x="541" y="196" font-size="9.2" fill="#334155">일정속도 패치</text>
+    <text x="541" y="212" font-size="9.2" fill="#334155">니코틴·멀미약</text>
+
+    <rect x="647" y="148" width="106" height="88" rx="7" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="700" y="166" text-anchor="middle" font-size="10.4" font-weight="800" fill="#334155">외용산제</text>
+    <text x="654" y="182" font-size="9.2" font-weight="700" fill="#475569">(살포제)</text>
+    <text x="654" y="196" font-size="9.2" fill="#334155">피부에 뿌리는</text>
+    <text x="654" y="212" font-size="9.2" fill="#334155">미세 분말제제</text>
+  </svg>`
+};
