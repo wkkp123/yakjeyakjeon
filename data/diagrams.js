@@ -1352,3 +1352,141 @@ window.SVG_DIAGRAMS.kp_instrumental_analysis = {
     <text x="424" y="229" font-size="9.6" fill="#334155">파라미터 4종: 화학적이동·스핀결합정수·신호면적강도·완화시간</text>
   </svg>`
 };
+
+
+// === 2 Additional Test-Method Visual Diagrams (v2.1 Container & QC Tests) ===
+
+window.SVG_DIAGRAMS.kp_container_tests = {
+  title: "주사제 · 의료용 용기 3종 시험법 (유리 4등급 · 플라스틱 5대 생물안전성 · 고무마개 코어링)",
+  caption: "유리(제1형 붕규산 최고 · 용출알칼리 메틸레드/H₂SO₄) / 플라스틱(Pb·Sn·Cd AAS · 강열잔분 600±50℃ · 생물안전성 5종) / 고무마개(코어링·천자력)!",
+  svg: `<svg viewBox="0 0 780 285" xmlns="http://www.w3.org/2000/svg" class="edu-svg">
+    <rect width="780" height="285" rx="12" fill="#fafbfc" stroke="#e2e8f0"/>
+    <text x="390" y="23" text-anchor="middle" font-size="13.2" font-weight="800" fill="#0f172a">주사제 · 의약품 용기 3종 시험법 핵심 구조도</text>
+
+    <!-- Col 1: Glass Container -->
+    <rect x="16" y="34" width="244" height="236" rx="9" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+    <text x="138" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">① 주사제용 유리용기 (4등급)</text>
+    <rect x="26" y="64" width="224" height="94" rx="7" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="34" y="81" font-size="10.2" font-weight="800" fill="#1d4ed8">• 제1형 (붕규산유리) ★최고급</text>
+    <text x="42" y="94" font-size="9.4" fill="#334155">열·화학 저항성 최고 → 모든 주사제!</text>
+    <text x="34" y="109" font-size="10.2" font-weight="700" fill="#0369a1">• 제2형 (표면처리 소다석회)</text>
+    <text x="42" y="122" font-size="9.4" fill="#334155">SO₂ 내표면 중화 → 산·중성 수성주사</text>
+    <text x="34" y="137" font-size="10" fill="#475569">• 제3형 (소다석회): 유성·동결건조분말</text>
+    <text x="34" y="151" font-size="10" fill="#64748b">• NP형: 비주사제 (경구·외용)</text>
+
+    <text x="26" y="176" font-size="10.2" font-weight="800" fill="#dc2626">★ 핵심 시험법:</text>
+    <text x="26" y="192" font-size="9.6" fill="#1e293b">• 용출알칼리: 1법(분쇄) / 2법(용기 121℃ 1h)</text>
+    <text x="32" y="206" font-size="9.4" fill="#334155">→ 메틸레드(MR) · 0.01M H₂SO₄ 적정!</text>
+    <text x="26" y="222" font-size="9.6" fill="#1e293b">• 철(Fe)·비소(As) 용출시험 (착색유리)</text>
+    <text x="26" y="238" font-size="9.6" font-weight="700" fill="#1d4ed8">• 착색 차광성: 290~450nm ≤50%,</text>
+    <text x="32" y="252" font-size="9.6" font-weight="700" fill="#1d4ed8">  590~610nm ≥60%</text>
+
+    <!-- Col 2: Plastic Container -->
+    <rect x="270" y="34" width="256" height="236" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
+    <text x="398" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">② 플라스틱 용기 (이화학+생물 5종)</text>
+
+    <rect x="280" y="64" width="236" height="84" rx="7" fill="#ffffff" stroke="#6ee7b7"/>
+    <text x="288" y="80" font-size="10.2" font-weight="800" fill="#047857">이화학적 · 물리적 시험</text>
+    <text x="288" y="95" font-size="9.5" fill="#1e293b">• 중금속 · Pb · Sn(주석) · Cd (AAS)</text>
+    <text x="288" y="109" font-size="9.5" fill="#1e293b">• 강열잔분 (600±50℃, 무기첨가물)</text>
+    <text x="288" y="123" font-size="9.5" fill="#1e293b">• 용출물: pH · KMnO₄환원(유기물) · UV · 거품</text>
+    <text x="288" y="137" font-size="9.5" fill="#1e293b">• 물리: 수증기투과도 · 투명성 · 누출시험</text>
+
+    <rect x="280" y="154" width="236" height="108" rx="7" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.4"/>
+    <text x="288" y="170" font-size="10.4" font-weight="800" fill="#166534">★ 생물학적 안전성 시험 5대장!</text>
+    <text x="288" y="186" font-size="9.6" fill="#1e293b">1. 세포독성: 배양세포(L929) 사멸·변형</text>
+    <text x="288" y="201" font-size="9.6" fill="#1e293b">2. 급성전신독성: 마우스 정맥/복강 주사</text>
+    <text x="288" y="216" font-size="9.6" fill="#1e293b">3. 피내반응: 토끼 피내 → 홍반·부종</text>
+    <text x="288" y="231" font-size="9.6" fill="#1e293b">4. 용혈성시험: 적혈구 파괴 여부</text>
+    <text x="288" y="246" font-size="9.6" fill="#1e293b">5. 이식시험: 토끼 등근육 이식 조직반응</text>
+
+    <!-- Col 3: Rubber Closure & Coring -->
+    <rect x="536" y="34" width="228" height="236" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+    <text x="650" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">③ 수액용 고무마개 · 코어링</text>
+
+    <!-- Coring mini illustration -->
+    <rect x="554" y="66" width="192" height="86" rx="7" fill="#ffffff" stroke="#fcd34d"/>
+    <!-- Rubber stopper -->
+    <rect x="598" y="100" width="104" height="24" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+    <!-- Needle piercing -->
+    <line x1="650" y1="72" x2="650" y2="134" stroke="#1e293b" stroke-width="3"/>
+    <polygon points="650,140 646,132 654,132" fill="#1e293b"/>
+    <!-- Core fragment warning -->
+    <circle cx="662" cy="138" r="3.2" fill="#dc2626"/>
+    <text x="670" y="141" font-size="9" font-weight="800" fill="#dc2626">고무조각(Coring!)</text>
+    <text x="650" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">주사바늘 천자</text>
+
+    <text x="548" y="172" font-size="10.2" font-weight="800" fill="#b45309">★ 물리적 핵심 시험:</text>
+    <text x="548" y="188" font-size="9.6" font-weight="700" fill="#dc2626">• 코어링(Coring): 바늘 천자 시</text>
+    <text x="556" y="201" font-size="9.4" fill="#334155">고무 조각 탈락 여부 확인!</text>
+    <text x="548" y="216" font-size="9.6" fill="#1e293b">• 천자력 · 밀봉성(자체밀봉)</text>
+    <text x="548" y="234" font-size="9.6" fill="#1e293b">• 이화학: Cd·Pb, 강열잔분, 용출물</text>
+    <text x="556" y="248" font-size="9.4" fill="#334155">(121℃ 30분 고압증기 추출)</text>
+    <text x="548" y="262" font-size="9.6" fill="#1e293b">• 생물: 급성독성 · 용혈 · 피내반응</text>
+  </svg>`
+};
+
+window.SVG_DIAGRAMS.kp_solid_sterile_qc = {
+  title: "주사제 · 고형제제 · 특수제제 핵심 품질시험법(QC) 수치 & 장치 한눈에 비교",
+  caption: "마손도(100회전 ≤1.0%) · 경도(5~10kg, ODT ≤3~4kg) · 불용성미립자(10μm·25μm) · 안연고 금속성(85℃ 2h 용융) · 강열잔분(600±50℃) · 항량(≤0.5mg/g)!",
+  svg: `<svg viewBox="0 0 780 265" xmlns="http://www.w3.org/2000/svg" class="edu-svg">
+    <rect width="780" height="265" rx="12" fill="#fafbfc" stroke="#e2e8f0"/>
+    <!-- Col 1: Parenteral QC -->
+    <rect x="16" y="16" width="242" height="233" rx="9" fill="#fff1f2" stroke="#fda4af" stroke-width="1.6"/>
+    <text x="137" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#be123c">① 주사제 · 안연고 QC 핵심</text>
+    <rect x="26" y="48" width="222" height="54" rx="7" fill="#ffffff" stroke="#fecdd3"/>
+    <text x="34" y="64" font-size="10.2" font-weight="800" fill="#be123c">불용성미립자 (육안 불가 미세입자)</text>
+    <text x="34" y="79" font-size="9.5" fill="#1e293b">• 기준 크기: ≥10 μm, ≥25 μm 계수!</text>
+    <text x="34" y="93" font-size="9.5" fill="#334155">• 1법 광차폐(기본) / 2법 현미경(유제등)</text>
+
+    <rect x="26" y="108" width="222" height="44" rx="7" fill="#ffffff" stroke="#fecdd3"/>
+    <text x="34" y="124" font-size="10.2" font-weight="800" fill="#be123c">실용량시험법 (주사제)</text>
+    <text x="34" y="139" font-size="9.5" fill="#1e293b">• 주사기 잔류량 고려 → 표시량 이상 과잉충전!</text>
+
+    <rect x="26" y="158" width="222" height="42" rx="7" fill="#ffffff" stroke="#fecdd3"/>
+    <text x="34" y="174" font-size="10.2" font-weight="800" fill="#be123c">불용성이물 (육안: 주사·점안)</text>
+    <text x="34" y="189" font-size="9.5" fill="#1e293b">• 백색·흑색 배경 하 일정 조도 육안 관찰</text>
+
+    <rect x="26" y="206" width="222" height="35" rx="7" fill="#ffe4e6" stroke="#f43f5e"/>
+    <text x="34" y="221" font-size="9.8" font-weight="800" fill="#9f1239">안연고 금속성이물: 85℃ 2시간 용융→냉각</text>
+    <text x="34" y="234" font-size="9.2" fill="#9f1239">→ ≥50 μm 금속 입자 40배 현미경 확인!</text>
+
+    <!-- Col 2: Solid Mechanical QC -->
+    <rect x="270" y="16" width="242" height="233" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+    <text x="391" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">② 고형제제 기계적 강도 · 균일성</text>
+    <rect x="280" y="48" width="222" height="62" rx="7" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="288" y="65" font-size="10.4" font-weight="800" fill="#1d4ed8">마손도시험법 (Friability)</text>
+    <text x="288" y="81" font-size="9.6" fill="#1e293b">• 나정 운송·포장 중 파손/마모 평가</text>
+    <text x="288" y="97" font-size="9.8" font-weight="800" fill="#dc2626">• 25 rpm × 4분 (100회전) → 감소 ≤1.0%!</text>
+
+    <rect x="280" y="118" width="222" height="58" rx="7" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="288" y="135" font-size="10.4" font-weight="800" fill="#1d4ed8">경도시험법 (Hardness)</text>
+    <text x="288" y="151" font-size="9.6" fill="#1e293b">• 일반 정제: 보통 5 ~ 10 kgf</text>
+    <text x="288" y="166" font-size="9.6" font-weight="700" fill="#0f766e">• 구강붕해정(ODT): 3 ~ 4 kgf 이하로 낮게!</text>
+
+    <rect x="280" y="184" width="222" height="56" rx="7" fill="#f0f9ff" stroke="#38bdf8"/>
+    <text x="288" y="200" font-size="10.2" font-weight="800" fill="#0369a1">제제균일성 (25mg · 25% 기준)</text>
+    <text x="288" y="216" font-size="9.5" fill="#1e293b">• ≥25mg &amp; ≥25% → 질량편차시험</text>
+    <text x="288" y="231" font-size="9.5" fill="#1e293b">• 미만 → 함량균일성시험 (개별 정량)</text>
+
+    <!-- Col 3: Special & Physicochemical QC -->
+    <rect x="524" y="16" width="240" height="233" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6"/>
+    <text x="644" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">③ 흡입제 · 강열잔분 · 항량 기준</text>
+
+    <rect x="534" y="48" width="220" height="68" rx="7" fill="#ffffff" stroke="#a7f3d0"/>
+    <text x="542" y="65" font-size="10.2" font-weight="800" fill="#047857">에어로솔 · 흡입제 핵심 QC</text>
+    <text x="542" y="81" font-size="9.5" fill="#1e293b">• 분사량(방출량) 균일성 시험</text>
+    <text x="542" y="95" font-size="9.5" font-weight="700" fill="#0f766e">• 공기역학적 입도: Cascade Impactor!</text>
+    <text x="542" y="109" font-size="9.5" fill="#1e293b">• 누출시험 (기밀·내압 확인)</text>
+
+    <rect x="534" y="124" width="220" height="52" rx="7" fill="#ffffff" stroke="#a7f3d0"/>
+    <text x="542" y="141" font-size="10.2" font-weight="800" fill="#047857">강열잔분시험법</text>
+    <text x="542" y="157" font-size="9.6" font-weight="800" fill="#dc2626">• 600 ± 50 ℃ 강열!</text>
+    <text x="542" y="170" font-size="9.3" fill="#334155">유기물 중 무기 불순물(회분) 확인</text>
+
+    <rect x="534" y="184" width="220" height="56" rx="7" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="542" y="201" font-size="10.2" font-weight="800" fill="#92400e">항량 (Constant Weight) 기준</text>
+    <text x="542" y="217" font-size="9.5" fill="#1e293b">• 1시간 더 건조·강열했을 때</text>
+    <text x="542" y="232" font-size="9.8" font-weight="800" fill="#b45309">• 검체 1g당 질량 차 ≤ 0.50 mg!</text>
+  </svg>`
+};
