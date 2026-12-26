@@ -97,6 +97,9 @@
     collapseSidebarBtn: document.getElementById("collapseSidebarBtn"),
     breadcrumb: document.getElementById("breadcrumb"),
     sortSelect: document.getElementById("sortSelect"),
+    fontDownBtn: document.getElementById("fontDownBtn"),
+    fontResetBtn: document.getElementById("fontResetBtn"),
+    fontUpBtn: document.getElementById("fontUpBtn"),
     expandAllBtn: document.getElementById("expandAllBtn"),
     cardsContainer: document.getElementById("cardsContainer"),
     quickPeek: document.getElementById("quickPeek"),
@@ -1243,6 +1246,23 @@
     };
     reader.readAsText(file);
   });
+
+  // Card-only font scale control (keeps topbar & subtoolbar slim!)
+  const FONT_SCALE_KEY = "kp_pharm_font_scale";
+  let cardScale = parseFloat(localStorage.getItem(FONT_SCALE_KEY) || "1");
+  if (isNaN(cardScale) || cardScale < 0.85 || cardScale > 1.5) cardScale = 1;
+
+  function applyCardScale(scale) {
+    cardScale = Math.round(Math.max(0.85, Math.min(1.5, scale)) * 100) / 100;
+    document.documentElement.style.setProperty("--card-scale", String(cardScale));
+    if (dom.fontResetBtn) dom.fontResetBtn.textContent = `${Math.round(cardScale * 100)}%`;
+    try { localStorage.setItem(FONT_SCALE_KEY, String(cardScale)); } catch (e) {}
+  }
+
+  if (dom.fontDownBtn) dom.fontDownBtn.addEventListener("click", () => applyCardScale(cardScale - 0.1));
+  if (dom.fontUpBtn) dom.fontUpBtn.addEventListener("click", () => applyCardScale(cardScale + 0.1));
+  if (dom.fontResetBtn) dom.fontResetBtn.addEventListener("click", () => applyCardScale(1));
+  applyCardScale(cardScale);
 
   // ===== View & Scroll Persistence (separate key so userState is untouched) =====
   const VIEW_STORAGE_KEY = "kp_pharm_master_note_view_v1";
